@@ -303,13 +303,16 @@ const app = Vue.createApp({
           : '讀取失敗：' + e.message;
       }
     },
-    // 公開頁面（不需登入）：pages/*.md
+    // 公開頁面（不需登入）：市民須知使用 HTML，其餘頁面使用 Markdown
     async loadPage(name) {
       if (this.pages[name]) return;
       this.pgErr = '';
       try {
-        const t = await (await fetchOk('pages/' + name + '.md', { cache: 'no-cache' })).text();
-        this.pages = { ...this.pages, [name]: parseMd(t, name + '.md') };
+        const isHtml = name === 'rules';
+        const ext = isHtml ? '.html' : '.md';
+        const t = await (await fetchOk('pages/' + name + ext, { cache: 'no-cache' })).text();
+        const page = isHtml ? parseHandbookHtml(t, name + ext) : parseMd(t, name + ext);
+        this.pages = { ...this.pages, [name]: page };
       } catch (e) {
         this.pgErr = location.protocol === 'file:' ? FILE_HINT : '讀取失敗：' + e.message;
       }

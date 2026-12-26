@@ -4,9 +4,17 @@
 // ============================================================
 const UNITS = [
   { icon: "🚑", name: "醫護局", en: "MEDICAL BUREAU", desc: "緊急救護、院內醫療與公共衛生。市民須知、收費標準與員工專區。", href: "ems/" },
-  { icon: "🚓", name: "警局",   en: "POLICE DEPARTMENT", desc: "維護城市治安與市民安全。", href: "police/" }
-  // 之後新增單位：複製一行，改名稱與 href；href 留空會顯示「敬請期待」
+  { icon: "🚓", name: "警局",   en: "POLICE DEPARTMENT", desc: "維護城市治安與市民安全。", href: "police/" },
+  { icon: "🛠️", name: "車廠", en: "AUTO WORKSHOP", desc: "提供車輛維修、改裝與保養服務，打造專屬於你的座駕。", cardOnly: true },
+  { icon: "🍽️", name: "餐廳", en: "RESTAURANT", desc: "供應各式餐點與飲品，為市民提供用餐、交流與休憩的好去處。", cardOnly: true }
+  // href 留空會顯示「敬請期待」；cardOnly:true 則是不可點擊的介紹卡
 ];
+
+// 官網外部連結：填入網址後，首頁按鈕會自動啟用。
+const LINKS = {
+  discord: "",
+  server: ""
+};
 
 // 規章分類（順序＝首頁卡片與側邊目錄的順序；name 要和 docs/*.html 的分類一致）
 const CATS = [
@@ -33,7 +41,7 @@ const JOINS = [
 const FILE_HINT = '規章資料無法直接雙擊 index.html 開啟。請改用 GitHub Pages，或在專案資料夾執行「python3 -m http.server」後開啟 http://localhost:8000';
 const app = Vue.createApp({
   data() {
-    return { units: UNITS, news: NEWS, joins: JOINS, cats: CATS, scrolled: false, prog: 0,
+    return { units: UNITS, news: NEWS, joins: JOINS, cats: CATS, links: LINKS, scrolled: false, prog: 0,
              page: 'home', docs: [], st: 'idle', err: '', cur: '', q: '', open: false };
   },
   computed: {

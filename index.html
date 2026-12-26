@@ -12,7 +12,9 @@
  <header :class="{sc:scrolled}"><div class="prog" :style="{width:prog+'%'}"></div><div class="wrap">
   <a class="logo" href="#"><img src="img/logo-mark.png" alt="INIZIO"><span><b>INIZIO CITY</b><small>ROLEPLAY</small></span></a>
   <nav>
-   <a href="#units" class="hide">單位</a><a href="#docs" :class="{cur:page==='docs'}">城市規章</a><a href="#news" class="hide">公告</a><a href="#join" class="cta">加入我們</a>
+   <a href="#units" class="hide">單位</a><a href="#docs" :class="{cur:page==='docs'}">城市規章</a><a href="#news" class="hide">公告</a>
+   <a v-if="links.discord" :href="links.discord" class="cta" target="_blank" rel="noopener">加入 Discord</a>
+   <span v-else class="cta off" aria-disabled="true" title="設定 Discord 邀請網址後即可使用">加入 Discord（準備中）</span>
   </nav>
  </div></header>
 
@@ -24,7 +26,11 @@
      <div class="eyebrow u1">OFFICIAL WEBSITE</div>
      <h1 class="u1">歡迎來到 INIZIO 城市</h1>
      <p class="u2">城市官方入口。選擇下方單位，進入各單位的官方網站；也請先閱讀城市規章與世界觀。</p>
-     <span class="u3"><a class="btn" href="#units">前往各單位</a><a class="btn ghost" href="#docs">城市規章</a></span>
+     <span class="u3 hero-actions">
+      <a class="btn" href="#units">前往各單位</a><a class="btn ghost" href="#docs">城市規章</a>
+      <a class="btn" v-if="links.server" :href="links.server" target="_blank" rel="noopener">🚀 啟動伺服器</a>
+      <span class="btn off" v-else aria-disabled="true" title="伺服器開放後設定連結即可使用">🚀 啟動伺服器（準備中）</span>
+     </span>
     </div>
     <img class="hero-logo" src="img/logo-full.png" alt="INIZIO ROLEPLAY">
    </div>
@@ -33,10 +39,10 @@
   <section id="units"><div class="wrap">
    <h2 v-reveal>城市單位</h2><p class="sub" v-reveal>點選單位，進入該單位官網</p>
    <div class="units">
-    <a class="unit" v-for="(u,i) in units" :key="u.name" :href="u.href||null" :class="{soon:!u.href}" v-reveal="i">
+    <component :is="u.href ? 'a' : 'div'" class="unit" v-for="(u,i) in units" :key="u.name" :href="u.href||null" :class="{soon:!u.href&&!u.cardOnly}" v-reveal="i">
      <div class="ic">{{u.icon}}</div><span class="en">{{u.en}}</span><h3>{{u.name}}</h3>
-     <p>{{u.desc}}</p><span class="go" v-if="u.href">進入官網 <span>→</span></span><span class="go" v-else>敬請期待</span>
-    </a>
+     <p>{{u.desc}}</p><span class="go" v-if="u.href">進入官網 <span>→</span></span><span class="go" v-else-if="!u.cardOnly">敬請期待</span>
+    </component>
    </div>
   </div></section>
 
@@ -67,8 +73,16 @@
   </div></section>
  </div>
 
- <main v-else key="docs"><div class="wrap docs">
+ <main v-else key="docs"><div class="wrap docs-page">
+  <header class="docs-hero">
+   <div class="eyebrow">INIZIO ROLEPLAY · RULES &amp; REGULATIONS · V3.26</div>
+   <h1>城市規章手冊</h1>
+   <p>本手冊旨在維護公平、沉浸且具互動性的角色扮演環境。進入城市前，請了解並遵守以下規範；每一次行動都應建立在合理的角色動機與對他人遊戲體驗的尊重之上。</p>
+   <div class="docs-meta"><span>STAY IN CHARACTER</span><span>VALUE YOUR LIFE</span><span>RESPECT THE STORY</span><span>PLAY FAIR</span></div>
+  </header>
+  <div class="docs-grid">
   <aside class="dside card" :class="{closed:!open}">
+   <div class="docs-brand"><small>CITY ROLEPLAY · LOS SANTOS</small><b>INIZIO Roleplay</b><span>城市規章手冊 · PLAYER GUIDELINES</span></div>
    <div class="bar"><b>📚 城市規章</b><button class="btn sm menu" @click="open=!open">目錄</button></div>
    <div class="dlist">
     <input v-model="q" placeholder="搜尋規章內容…">
@@ -106,10 +120,11 @@
    <article class="card doc" v-else-if="st==='err'" key="er"><h1>無法載入規章</h1><p>{{err}}</p><button class="btn sm" @click="loadDocs">重新載入</button></article>
    <article class="card doc" v-else key="ld"><p class="mut">📚 規章載入中…</p></article>
   </transition>
+  </div>
  </div></main>
  </transition>
 
- <footer>© INIZIO ROLEPLAY<br>本站為角色扮演（RP）用途，內容均為虛構</footer>
+ <footer>© INIZIO ROLEPLAY<br>暈船仔丨小翔丨 網頁製作宣告<br>本站為角色扮演（RP）用途，內容均為虛構</footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"></script>
 <script src="js/md.js"></script>

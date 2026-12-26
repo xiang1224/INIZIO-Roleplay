@@ -21,7 +21,7 @@ section{padding:42px 0}h2{margin:0 0 18px;font-size:24px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px}
 .card h3{margin:6px 0}.card p{color:var(--mut);margin:0}.ic{font-size:30px}
-.news{padding:0;margin:0}.news li{list-style:none;padding:12px 0;border-bottom:1px solid var(--bd);display:flex;gap:14px}
+.news{padding:0;margin:0}.news li{list-style:none;padding:12px 20px;border-bottom:1px solid var(--bd);display:flex;gap:14px}
 .news time{color:var(--mut);white-space:nowrap}
 .hot{background:var(--red);color:#fff;border-radius:6px;font-size:12px;padding:1px 8px;margin-right:6px}
 footer{text-align:center;color:var(--mut);padding:28px 18px;font-size:13px;border-top:1px solid var(--bd)}
@@ -97,7 +97,7 @@ nav a,nav button{transition:background .2s,transform .15s}nav a:active,nav butto
 .card.hv:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(0,0,0,.14);border-color:var(--pri)}
 .ic{display:inline-block;transition:transform .35s}.card.hv:hover .ic{transform:scale(1.25) rotate(-8deg)}
 .hot{animation:pulse 1.6s ease-out infinite}
-.news li{transition:background .2s,padding-left .2s}.news li:hover{background:rgba(127,127,127,.08);padding-left:8px}
+.news li{transition:background .2s,padding-left .2s}.news li:hover{background:rgba(127,127,127,.08);padding-left:28px}
 
 /* 捲動進場 */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .6s var(--d,0ms),transform .6s var(--d,0ms)}
