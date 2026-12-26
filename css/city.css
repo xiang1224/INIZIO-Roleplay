@@ -394,6 +394,67 @@ h2 {
     border-style: dashed
 }
 
+.rules-banner {
+    display: grid;
+    grid-template-columns: minmax(260px, .9fr) minmax(320px, 1.4fr) auto;
+    align-items: center;
+    gap: 24px;
+    min-height: 150px;
+    padding: 28px 32px;
+    border: 1px solid #33445d;
+    border-left: 4px solid var(--pri);
+    background: linear-gradient(135deg, var(--card), var(--soft));
+    transition: border-color .22s, transform .22s, box-shadow .22s
+}
+
+.rules-banner:hover {
+    transform: translateY(-4px);
+    border-color: var(--pri);
+    box-shadow: 0 16px 34px rgba(60, 100, 180, .18)
+}
+
+.rules-banner-head {
+    display: flex;
+    align-items: center;
+    gap: 16px
+}
+
+.rules-icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    flex: none;
+    border: 1px solid var(--pri);
+    color: var(--pri);
+    font-size: 30px;
+    font-weight: 800
+}
+
+.rules-banner-head span {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--pri2);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px
+}
+
+.rules-banner h3 {
+    margin: 0;
+    font-size: clamp(20px, 2vw, 28px)
+}
+
+.rules-banner p {
+    margin: 0;
+    color: var(--mut);
+    line-height: 1.8
+}
+
+.rules-banner>.go {
+    white-space: nowrap
+}
+
 .news {
     list-style: none;
     margin: 0;
@@ -555,6 +616,17 @@ footer {
 
     .btn.ghost {
         margin: 8px 0 0
+    }
+
+    .rules-banner {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 22px 20px
+    }
+
+    .rules-icon {
+        width: 56px;
+        height: 56px
     }
 }
 
@@ -1169,4 +1241,20 @@ footer {
     .docs-brand {
         display: none
     }
+}
+
+/* 完整 V3.26 手冊：使用參考頁原始版面與完整內容 */
+.rulebook-page {
+    width: 100%;
+    height: calc(100vh - 60px);
+    min-height: 720px;
+    background: #0b0b0b
+}
+
+.rulebook-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #0b0b0b
 }

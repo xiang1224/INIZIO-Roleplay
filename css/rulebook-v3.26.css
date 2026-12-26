@@ -1,0 +1,382 @@
+:root{--bg:#0b1220;--panel:#111c2d;--panel2:#17243a;--line:#263750;--text:#e8eef8;--muted:#9aabc2;--blue:#88B1FF;--blue2:#527fcb;--red:#ff7777;--yellow:#f2c66d;--green:#82d6ae}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.75 system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif}
+a{color:var(--blue)}.shell{display:grid;grid-template-columns:285px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;background:#0e1828;border-right:1px solid var(--line)}
+.brand{padding:4px 12px 24px;border-bottom:1px solid var(--line);margin-bottom:20px}.brand small{color:var(--blue);letter-spacing:.18em;font-size:10px;font-weight:800}.brand h1{font-size:22px;line-height:1.25;margin:9px 0 5px;letter-spacing:.04em}.brand p{font-size:12px;color:var(--muted);margin:0}
+nav a{display:flex;gap:10px;align-items:center;padding:9px 12px;margin:3px 0;border-radius:8px;text-decoration:none;color:#b7c5d9;font-size:13px;transition:.2s}nav a:hover,nav a.active{background:#1a2b45;color:white}nav a span{color:#7595c4;font-variant-numeric:tabular-nums;font-size:11px}
+main{max-width:1360px;width:100%;padding:44px clamp(22px,3vw,48px) 80px;margin:0 auto}
+.hero{padding:34px;border:1px solid #2b4263;border-radius:18px;background:linear-gradient(135deg,#172943,#101a2a 65%);margin-bottom:30px}
+.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.2em}.hero h2{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:12px 0}.hero p{color:#bdcbe0;max-width:700px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.pill{border:1px solid #3a5274;border-radius:30px;padding:4px 11px;font-size:11px;color:#c8d8f1}
+.toolbar{display:flex;gap:12px;align-items:center;margin:22px 0 30px}.search{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 15px;color:var(--text);font:inherit;outline:none}.search:focus{border-color:var(--blue)}
+.section{scroll-margin-top:24px;margin:42px 0}.section-head{border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:20px}.section-head .num{color:var(--blue);font-size:12px;letter-spacing:.16em;font-weight:800}.section-head h2{font-size:25px;margin:4px 0}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:19px 21px;margin:13px 0;break-inside:avoid}.rule h3{margin:0 0 9px;font-size:17px}.rule p{margin:7px 0;color:#c7d3e4}.rule ul{margin:8px 0 0;padding-left:21px;color:#c7d3e4}.rule li{padding:2px 0}.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 8px;border-radius:5px;margin-left:8px;vertical-align:2px}.A{color:var(--green);background:#17382f}.B{color:var(--yellow);background:#3a3020}.C{color:#ff9b9b;background:#40252b}.D{color:#fff;background:#8c303d}
+.note{border-left:3px solid var(--blue2);background:#14243a;padding:12px 15px;border-radius:0 8px 8px 0;color:#cbd9ed;margin:12px 0}.warning{border-left-color:var(--yellow)}.danger{border-left-color:var(--red)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{color:#9fb8dc;font-weight:700;background:#142238}td{color:#d0daea}
+.crime-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.crime{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px}.crime h3{margin:0 0 8px}.crime p{margin:4px 0;color:#c7d3e4;font-size:13px}.crime small{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:12px;margin-top:55px}
+.hidden{display:none!important}.empty{display:none;text-align:center;padding:35px;color:var(--muted)}
+@media(max-width:850px){.shell{display:block}aside{position:relative;height:auto;padding:17px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding-bottom:13px;margin-bottom:10px}nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:4px}nav a{white-space:nowrap}.crime-grid{grid-template-columns:1fr}main{padding:24px 16px 55px}.hero{padding:24px}}
+@media print{body{background:white;color:#111}.shell{display:block}aside,.toolbar{display:none!important}main{max-width:none;padding:0}.hero,.rule,.crime{background:white;color:#111;border:1px solid #bbb;break-inside:avoid}.hero p,.rule p,.rule ul,.crime p,td{color:#222}.section{break-before:auto}.tag{border:1px solid #999;background:white;color:#111}}
+
+/* V1.1 — high-contrast rulebook layout inspired by the supplied references */
+:root{--bg:#0b0b0b;--panel:#101010;--panel2:#151515;--line:#333;--text:#f2f2f2;--muted:#a6a6a6;--blue:#88B1FF;--blue2:#88B1FF;--red:#ed3345;--yellow:#ffc400;--green:#59c98f;--purple:#b98af0}
+body{background:var(--bg);color:var(--text)} aside{background:#0b0b0b;border-right-color:#292929} .hero{background:#101010;border-color:#333;border-radius:0} .rule{background:#0d0d0d;border:1px solid #333;border-left:3px solid #88B1FF;border-radius:0;padding:21px 24px;margin:10px 0 13px}.rule h3{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}.tag{margin:0 0 0 auto;border-radius:0;padding:7px 12px;font-size:12px;letter-spacing:0;min-width:54px;text-align:center;color:#111!important}.tag.A{background:#59c98f}.tag.B{background:#ffc400}.tag.C{background:#ed3345;color:white!important}.tag.D{background:#b98af0}
+.quick{border:1px solid #3b5279;background:#111a28;padding:12px 16px;margin:14px 0 4px}.quick strong{display:block;color:#70d9b9;margin-bottom:5px;font-size:13px}.quick ul{margin:0;padding-left:19px;font-size:13px;color:#d8e5e5}.quick li{padding:1px 0}.example{border:1px dashed #88B1FF;background:#111a28;padding:13px 17px;margin:14px 0 3px;color:#dce8e8}.example b{display:block;margin-bottom:6px;color:#fff}.example p{margin:5px 0;font-size:13px}.example .bad{color:#ff7777;font-weight:700}.example .good{color:#68d99a;font-weight:700}
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}.level{border:1px solid #333;padding:13px 15px;background:#101010}.level .tag{display:inline-block;margin:0 0 9px}.level b{display:block;font-size:14px}.level small{display:block;color:#aaa;margin-top:3px}.admin-notice{border-left:4px solid #ed3345;background:#1b0e10;padding:16px 20px;margin:18px 0 30px;color:#eee}.admin-notice p{margin:5px 0}.section-head{border-bottom-color:#333}.section-head .num{color:#88B1FF}
+@media(max-width:700px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}.rule{padding:17px}.rule h3{align-items:flex-start}}
+@media print{.quick,.example,.level,.admin-notice{background:white;color:#222}.quick ul,.example p,.admin-notice{color:#222}.tag{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* V1.3 — black-market clause and refined editorial spacing */
+.black-market-rule{border-left-color:#88B1FF;background:linear-gradient(145deg,#101722 0%,#0d0d0d 58%)}
+.black-market-rule h4.bm-subhead{font-size:15px;color:#a9c7ff;margin:22px 0 8px;padding:0 0 8px;border-bottom:1px solid #263750;letter-spacing:.02em}
+.blackmarket-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 20px}
+.blackmarket-card{border:1px solid #34496a;background:#111a28;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.blackmarket-card .bm-kicker{font-size:9px;letter-spacing:.16em;color:#88B1FF;font-weight:800}
+.blackmarket-card b{font-size:13px;color:#dce8ff}.blackmarket-card strong{font-size:25px;line-height:1.3;color:#88B1FF}.blackmarket-card small{font-size:11px;color:#9eabc0}
+.black-market-rule>ul{padding-left:21px}.black-market-rule>ul li{margin:4px 0}
+@media(max-width:700px){.blackmarket-grid{grid-template-columns:1fr}.blackmarket-card{padding:12px 14px}.black-market-rule h4.bm-subhead{margin-top:18px}}
+@media print{.black-market-rule{background:white}.blackmarket-card{background:white;border-color:#aaa}.blackmarket-card b,.blackmarket-card strong,.blackmarket-card small{color:#222}.black-market-rule h4.bm-subhead{color:#222;border-color:#aaa}}
+
+
+.blackmarket-limit{margin:18px 0 22px;padding:20px;border:1px solid #88B1FF;border-left:4px solid #88B1FF;border-radius:10px;background:linear-gradient(135deg,rgba(136,177,255,.12),rgba(136,177,255,.035))}
+.blackmarket-limit>strong{display:block;font-size:1.08rem;color:#dce8ff;margin-bottom:7px}
+.blackmarket-limit>p{margin:0 0 14px;color:var(--muted,#aab6c8);font-size:.92rem}
+.blackmarket-limit table{width:100%;border-collapse:collapse;margin:0}
+.blackmarket-limit th,.blackmarket-limit td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(136,177,255,.2)}
+.blackmarket-limit th{color:#a9c8ff;font-size:.88rem;background:rgba(136,177,255,.08)}
+.blackmarket-limit td{font-weight:600}
+.blackmarket-limit .limit-number{color:#88B1FF;font-size:1.08rem}
+.blackmarket-limit .limit-formula{margin-top:14px;padding:11px 13px;border-radius:6px;background:rgba(136,177,255,.1);color:#c9dcff;font-weight:700}
+@media(max-width:600px){.blackmarket-limit{padding:13px}.blackmarket-limit th,.blackmarket-limit td{padding:9px 7px;font-size:.85rem}}
+
+.severity-note{margin:8px 0 12px;padding:9px 12px;border-left:3px solid #88B1FF;background:rgba(136,177,255,.07);color:#b9c9e4;font-size:.9rem}
+.severity-note b{color:#88B1FF}
+
+/* V1.6 — keep multiple severity badges together at the right edge */
+.rule h3 .tag-group{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;margin-left:auto;flex:0 0 auto;white-space:nowrap}
+.rule h3 .tag-group .tag{margin:0;display:inline-flex;align-items:center;justify-content:center;min-width:66px}
+@media(max-width:520px){.rule h3 .tag-group{gap:5px}.rule h3 .tag-group .tag{min-width:58px;padding:6px 8px;font-size:10px}}
+
+/* V1.7 — expanded policy cards and public penalty schedule */
+.rule .severity-note{margin:8px 0 12px;padding:9px 12px;border-left:3px solid #88B1FF;background:rgba(136,177,255,.07);color:#b9c9e4;font-size:.9rem}
+.rule .severity-note b{color:#88B1FF}
+.rule table{min-width:560px}
+.rule:has(table){overflow-x:auto}
+@media(max-width:600px){.rule table{font-size:12px}.rule th,.rule td{padding:8px 7px}}
+
+/* V1.8 — consolidated black-market rules */
+.black-market-rule .quick{margin-bottom:18px}
+.black-market-rule .bm-subhead{margin:32px 0 13px;padding:7px 0 7px 16px;border-left:3px solid #88B1FF;border-bottom:1px solid rgba(136,177,255,.22);color:#dce8ff;font-size:15px;line-height:1.55}
+.black-market-rule>ul{margin-top:7px}
+.black-market-rule .example{margin-top:12px}
+
+/* V1.9 — spacing and policy emphasis */
+.black-market-rule .bm-subhead{scroll-margin-top:20px}
+.black-market-rule li.rule-highlight{list-style:none;margin:12px 0 12px -21px;padding:13px 15px;border:1px solid rgba(136,177,255,.55);border-left:4px solid #88B1FF;background:linear-gradient(90deg,rgba(136,177,255,.16),rgba(136,177,255,.045));color:#edf4ff;border-radius:4px}
+.black-market-rule li.rule-highlight b{color:#a9c8ff}
+
+/* V2.0 — CK policy readability */
+#s4 .rule h4.bm-subhead{margin:27px 0 12px;padding:7px 0 7px 15px;border-left:3px solid #88B1FF;border-bottom:1px solid rgba(136,177,255,.2);line-height:1.55}
+#s4 .rule .quick li b{color:#a9c8ff}
+
+/* V2.1 — increase heading inset from the blue accent line */
+.black-market-rule .bm-subhead{
+  padding-left:28px;
+}
+#s4 .rule h4.bm-subhead{
+  padding-left:28px;
+}
+@media(max-width:600px){
+  .black-market-rule .bm-subhead,
+  #s4 .rule h4.bm-subhead{padding-left:22px}
+}
+
+/* V2.2 — special character physiology policy */
+#s4 .rule .quick li b{color:#a9c8ff}
+#s4 .rule h4.bm-subhead{margin:27px 0 12px;padding:7px 0 7px 28px;border-left:3px solid #88B1FF;border-bottom:1px solid rgba(136,177,255,.2);line-height:1.55}
+
+/* V2.3 — governance, faction, vehicle and community policy additions */
+.rule .quick{margin-top:14px}
+.rule .quick strong{letter-spacing:.02em}
+.rule h4.bm-subhead{margin-top:25px}
+
+/* V2.4 — disclaimer and final interpretation chapter */
+#s12 .rule{margin-bottom:18px}
+#s12 .rule .quick{margin-top:14px}
+#s12 .rule h3{line-height:1.55}
+
+/* V2.7 — separate administration and disclaimer links from numbered rule chapters */
+#nav{display:flex;flex-direction:column;gap:12px}
+#nav .nav-special-group{padding:7px 0;border-top:1px solid rgba(136,177,255,.24);border-bottom:1px solid rgba(136,177,255,.24)}
+#nav .nav-special{display:flex;align-items:center;min-height:39px;padding:10px 12px;margin:0;border-radius:8px;background:rgba(136,177,255,.10);color:#dce8ff;font-weight:700;letter-spacing:.01em}
+#nav .nav-special:before{content:"";width:3px;height:17px;background:#88B1FF;border-radius:3px;margin-right:5px;flex:0 0 auto}
+#nav .nav-special:hover,#nav .nav-special.active{background:rgba(136,177,255,.22);color:#fff}
+#nav .nav-main-group{display:flex;flex-direction:column;gap:2px}
+@media(max-width:850px){#nav{display:flex;flex-direction:row;align-items:stretch;gap:9px}#nav .nav-special-group{display:flex;align-items:center;padding:0 8px;border-top:0;border-bottom:0;border-left:1px solid rgba(136,177,255,.24);border-right:1px solid rgba(136,177,255,.24)}#nav .nav-main-group{display:flex;flex-direction:row;gap:5px}#nav .nav-special{white-space:nowrap;min-height:36px}}
+
+/* V2.8 — revised NLR: retain memory, isolate the active conflict */
+.nlr-rule .nlr-core{margin:16px 0;padding:15px 17px;border:1px solid rgba(136,177,255,.6);border-left:5px solid #88B1FF;background:linear-gradient(90deg,rgba(136,177,255,.17),rgba(136,177,255,.055));border-radius:4px}
+.nlr-rule .nlr-core strong{display:block;color:#a9c8ff;margin-bottom:7px;letter-spacing:.02em}
+.nlr-rule .nlr-core p{margin:0;color:#edf4ff}
+.nlr-rule .quick{border-color:rgba(136,177,255,.42)}
+.nlr-rule .quick li b{color:#a9c8ff}
+.nlr-rule .bm-subhead{margin:30px 0 13px;padding:8px 0 8px 28px;border-left:3px solid #88B1FF;border-bottom:1px solid rgba(136,177,255,.22);line-height:1.55}
+.nlr-rule .example{margin:14px 0}
+
+/* V2.9 — special narrative and supernatural character policy */
+.special-project-rule .severity-note{border-left-color:#88B1FF}
+.special-project-rule .quick{margin-top:14px}
+.special-project-rule .quick li b{color:#a9c8ff}
+.special-project-rule h4.bm-subhead{margin:29px 0 13px;padding:8px 0 8px 28px;border-left:3px solid #88B1FF;border-bottom:1px solid rgba(136,177,255,.22);line-height:1.55}
+.special-project-rule .note.warning{border-left-color:#e5a93b}
+
+/* V3.0 — 9.3 police escalation and search boundaries */
+#s9 .rule h4.bm-subhead{margin:28px 0 12px;padding:8px 0 8px 28px;border-left:3px solid #88B1FF;border-bottom:1px solid rgba(136,177,255,.22);line-height:1.55}
+#s9 .rule table td:first-child{white-space:nowrap}
+#s9 .rule table td{vertical-align:top;line-height:1.65}
+#s9 .rule .note{margin-top:14px}
+
+/* V3.1 — system incident reporting and compensation policy */
+#s12 .rule .emphasis{color:#a9c8ff;font-weight:800}
+#s12 .rule .note.warning{border-left:3px solid #88B1FF}
+
+/* V3.4 — administration policy is a standalone category, not a numbered chapter */
+#s1 .section-head .num{letter-spacing:.16em}
+
+/* V3.26 — unified numbered chapter navigation */
+.nav-main-group{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.nav-main-group a{
+  display:grid;
+  grid-template-columns:26px minmax(0,1fr);
+  align-items:center;
+  column-gap:12px;
+  min-height:42px;
+  margin:0;
+  padding:9px 12px;
+  border:1px solid transparent;
+  border-radius:8px;
+  color:#c3cede;
+  font-size:13px;
+  font-weight:500;
+  line-height:1.4;
+  letter-spacing:.01em;
+}
+.nav-main-group a span{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:26px;
+  min-width:26px;
+  color:#88B1FF;
+  font-size:11px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.04em;
+}
+.nav-main-group a:hover{
+  background:#131e30;
+  border-color:#263750;
+  color:#fff;
+}
+.nav-main-group a.active{
+  background:#1a2b45;
+  border-color:#263f63;
+  color:#fff;
+}
+.nav-main-group a.active span{color:#a9c7ff}
+@media(max-width:850px){
+  nav{align-items:center}
+  .nav-main-group{display:flex;flex-direction:row;gap:5px}
+  .nav-main-group a{display:flex;gap:8px;min-height:38px;padding:8px 11px}
+  .nav-main-group a span{width:auto;min-width:20px}
+}
+
+
+/* V3.26 — clearer deadline callout in system-incident quick summary */
+#s12 .quick li.deadline-item{
+  list-style:none;
+  margin:9px 0 10px -19px;
+  padding:11px 13px;
+  border:1px solid rgba(136,177,255,.38);
+  border-left:3px solid #88B1FF;
+  border-radius:5px;
+  background:rgba(136,177,255,.075);
+}
+#s12 .quick .deadline-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px 12px;
+  margin-bottom:6px;
+}
+#s12 .quick .deadline-heading b{
+  color:#dce8ff;
+  font-size:13px;
+  line-height:1.5;
+}
+#s12 .quick .deadline-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:4px 10px;
+  border-radius:4px;
+  background:#1d3558;
+  border:1px solid #527fc4;
+  color:#bcd3ff;
+  font-size:12px;
+  font-weight:800;
+  white-space:nowrap;
+  letter-spacing:.02em;
+}
+#s12 .quick .deadline-item p{
+  margin:0;
+  color:#d8e5e5;
+  font-size:13px;
+  line-height:1.75;
+}
+@media(max-width:560px){
+  #s12 .quick li.deadline-item{margin-left:-19px;padding:10px}
+  #s12 .quick .deadline-heading{align-items:flex-start}
+}
+
+
+/* V3.26 — wider reading area and clearer enforcement-table columns */
+.rule{padding-left:27px;padding-right:27px}
+.table-scroll{width:100%;overflow-x:auto;margin:12px 0;overscroll-behavior-x:contain}
+.enforcement-table{width:100%;min-width:1040px;table-layout:fixed;margin:0}
+.enforcement-table th,.enforcement-table td{padding:12px 16px;vertical-align:top}
+.enforcement-table th:nth-child(1),.enforcement-table td:nth-child(1){width:16%}
+.enforcement-table th:nth-child(2),.enforcement-table td:nth-child(2){width:13%}
+.enforcement-table th:nth-child(3),.enforcement-table td:nth-child(3){width:35.5%}
+.enforcement-table th:nth-child(4),.enforcement-table td:nth-child(4){width:35.5%}
+.enforcement-table th{white-space:nowrap}
+@media(max-width:850px){.rule{padding-left:19px;padding-right:19px}.enforcement-table{min-width:980px}}
+
+
+/* V3.26 — keep penalty legend and admin notice inside the administration category */
+#s1 > .levels{margin:18px 0 14px}
+#s1 > .admin-notice{margin:14px 0 22px}
+
+
+/* V3.26 — independent community and server information categories */
+.intro-section{margin-top:34px}
+.intro-section .section-head .num{color:#88B1FF}
+.intro-lead{border-left:4px solid #88B1FF;background:linear-gradient(110deg,#142238,#101010 78%);padding:18px 21px;margin:12px 0 18px}
+.intro-lead strong{font-size:19px;color:#f4f7ff}
+.intro-lead p{margin:7px 0 0;color:#cbd8eb}
+.intro-section .bm-subhead{font-size:15px;color:#a9c7ff;margin:23px 0 8px;padding-bottom:7px;border-bottom:1px solid #263750}
+.world-feature{border:1px solid #45618c;border-left:4px solid #88B1FF;background:linear-gradient(135deg,#142238,#101722);padding:18px 20px;margin:22px 0 5px}
+.world-feature-kicker{font-size:10px;letter-spacing:.18em;color:#88B1FF;font-weight:800}
+.world-feature h3{font-size:19px;margin:5px 0 8px}
+.world-feature p,.world-feature li{color:#d2deef}
+.world-feature ul{padding-left:21px}
+.nav-special-top{display:flex;flex-direction:column;gap:2px}
+.nav-special-top .nav-special{border-left:2px solid #88B1FF;padding-left:10px}
+.nav-special-top .nav-special span,.nav-special-bottom .nav-special span{color:#88B1FF}
+
+
+
+/* V3.26 — standalone management and disclaimer links bookend the numbered rules */
+.nav-standalone{padding:9px 9px;border:1px solid #2b3546;border-radius:8px;background:linear-gradient(135deg,#141a24,#101318)}
+.nav-standalone a{display:flex;align-items:center;gap:10px;padding:4px 3px;color:#d5e0f1;text-decoration:none;border-radius:5px;min-width:0}
+.nav-standalone a:hover,.nav-standalone a.active{background:#1b2a40;color:#fff}
+.nav-standalone-icon{display:flex;align-items:center;justify-content:center;width:27px;height:27px;flex:none;border:1px solid #536b91;border-radius:6px;color:#88B1FF;font-size:13px}
+.nav-standalone-text{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+.nav-standalone-text small{font-size:8px;letter-spacing:.16em;font-weight:800;color:#88B1FF}
+.nav-standalone-text b{font-size:11px;line-height:1.45;font-weight:700}
+.nav-standalone-arrow{color:#6683ae;font-size:12px;flex:none}
+.nav-management{border-left:2px solid #88B1FF}
+.nav-disclaimer{border-left:2px solid #64748b;background:linear-gradient(135deg,#121720,#101318)}
+.nav-disclaimer .nav-standalone-icon,.nav-disclaimer .nav-standalone-text small{color:#a9b8ce;border-color:#526078}
+.nav-disclaimer a:hover,.nav-disclaimer a.active{background:#202938}
+@media(max-width:850px){.nav-standalone{padding:8px}.nav-standalone-text b{font-size:11px}}
+
+/* V3.26 — redesigned sidebar hierarchy: discover / rules / administration */
+nav{display:flex;flex-direction:column;gap:22px}
+.nav-group{min-width:0}
+.nav-group-label{display:flex;align-items:center;gap:9px;margin:0 10px 10px;color:#7185a4;font-size:9px;font-weight:800;letter-spacing:.19em}
+.nav-label-line{width:15px;height:1px;background:#527fcb;display:inline-block;flex:none}
+.nav-about{padding:2px 0 17px;border-bottom:1px solid #263247}
+.nav-about-links{display:flex;flex-direction:column;gap:3px}
+.nav-about-link{display:grid;grid-template-columns:25px minmax(0,1fr) 12px;align-items:center;gap:8px;padding:9px 10px;margin:0 2px;border:1px solid transparent;border-radius:7px;background:transparent;color:#c6d3e7;text-decoration:none;transition:background .18s,border-color .18s,color .18s}
+.nav-about-link .nav-about-index{font-size:10px;letter-spacing:.08em;color:#6f91c5;font-weight:800;font-variant-numeric:tabular-nums}
+.nav-about-link .nav-about-title{font-size:12px;font-weight:600;line-height:1.45}
+.nav-about-link .nav-arrow{font-size:12px;color:#526987;opacity:0;transform:translateX(-3px);transition:.18s}
+.nav-about-link:hover,.nav-about-link.active{background:linear-gradient(90deg,#172943,#121d2d);border-color:#304866;color:#fff}
+.nav-about-link:hover .nav-arrow,.nav-about-link.active .nav-arrow{opacity:1;transform:translateX(0);color:#88B1FF}
+.nav-rules{padding-bottom:17px;border-bottom:1px solid #263247}
+.nav-main-group{display:flex;flex-direction:column;gap:2px}
+.nav-main-group a{display:flex;align-items:flex-start;gap:10px;padding:7px 10px;margin:0 2px;border-radius:5px;color:#aebdd2;font-size:11px;line-height:1.45;text-decoration:none;transition:.18s}
+.nav-main-group a span{flex:none;min-width:18px;padding-top:1px;color:#6385b6;font-size:9px;font-weight:800;font-variant-numeric:tabular-nums}
+.nav-main-group a:hover,.nav-main-group a.active{background:#18263a;color:#f4f7ff}
+.nav-main-group a.active{box-shadow:inset 2px 0 #88B1FF}
+.nav-admin{padding:12px 10px 10px;border:1px solid #2b3546;background:linear-gradient(135deg,#141a24,#101318);border-radius:8px}
+.nav-admin .nav-group-label{margin:0 0 8px;color:#8d9ab0}
+.nav-admin .nav-label-line{background:#7e8da6}
+.nav-admin-links{display:flex;flex-direction:column;gap:3px}
+.nav-admin-links a{display:flex;align-items:center;gap:9px;padding:8px 7px;margin:0;border-radius:5px;color:#b6c1d1;text-decoration:none;font-size:11px;line-height:1.45}
+.nav-admin-icon{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;flex:none;border:1px solid #48556b;border-radius:4px;color:#a9bad3;font-size:11px}
+.nav-admin-links a:hover,.nav-admin-links a.active{background:#202a39;color:white}
+.nav-admin-links a.active .nav-admin-icon{border-color:#88B1FF;color:#88B1FF}
+@media(max-width:850px){
+  nav{gap:13px}
+  .nav-about{padding-bottom:12px}
+  .nav-about-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .nav-about-link{padding:8px 7px;grid-template-columns:20px minmax(0,1fr) 9px}
+  .nav-about-link .nav-about-title{font-size:11px}
+  .nav-admin{min-width:250px}
+}
+
+/* Left navigation: slightly larger, keeping the compact hierarchy */
+.nav-main-group a{font-size:12px;line-height:1.5}
+.nav-main-group a span{font-size:10px}
+.nav-about-link .nav-about-title{font-size:13px}
+.nav-admin-links a{font-size:12px}
+@media(max-width:850px){.nav-main-group a{font-size:12px}.nav-about-link .nav-about-title{font-size:12px}.nav-admin-links a{font-size:12px}}
+
+/* Readability: larger sidebar navigation and article text */
+body{font-size:17px;line-height:1.85}
+.brand h1{font-size:24px}
+.brand p{font-size:13px}
+.nav-group-label{font-size:10px}
+.nav-about-link .nav-about-index{font-size:11px}
+.nav-about-link .nav-about-title{font-size:14px}
+.nav-main-group a{font-size:13px;line-height:1.55}
+.nav-main-group a span{font-size:10px}
+.nav-admin-links a{font-size:13px}
+.nav-standalone-text b{font-size:13px}
+.nav-standalone-text small{font-size:9px}
+.hero p{font-size:16px;max-width:900px}
+.section-head h2{font-size:28px}
+.section-head p{font-size:14px}
+.rule h3{font-size:20px}
+.rule h4,.rule h4.bm-subhead{font-size:17px}
+.rule p,.rule li{font-size:16px;line-height:1.85}
+.rule ul{font-size:16px}
+.rule .quick strong{font-size:15px}
+.rule .quick li{font-size:15px;line-height:1.8}
+.rule .example p{font-size:15px}
+.rule .severity-note{font-size:15px}
+.rule table{font-size:14px}
+.rule th,.rule td{line-height:1.75}
+.search{font-size:16px}
+.note,.admin-notice{font-size:16px}
+.intro-lead strong{font-size:21px}
+.intro-lead p{font-size:16px}
+.world-feature h3{font-size:21px}
+.world-feature p,.world-feature li{font-size:16px}
+
+@media(max-width:850px){
+  body{font-size:16px}
+  .nav-about-link .nav-about-title{font-size:13px}
+  .nav-main-group a{font-size:13px}
+  .nav-admin-links a{font-size:13px}
+  .rule h3{font-size:19px}
+  .rule p,.rule li,.rule ul{font-size:16px}
+}
