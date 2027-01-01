@@ -520,12 +520,227 @@ h2 {
     color: var(--mut)
 }
 
-footer {
-    text-align: center;
+.team-section {
+    padding-bottom: 64px
+}
+
+.team-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 28px;
+    margin-bottom: 22px
+}
+
+.team-heading .sub {
+    max-width: 520px;
+    margin: 0
+}
+
+.team-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--pri2);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px
+}
+
+.team-card {
+    min-width: 0;
+    padding: 21px 24px;
+    border: 1px solid var(--bd);
+    border-left: 3px solid var(--pri);
+    background: var(--card)
+}
+
+.team-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--bd)
+}
+
+.team-card-head h3 {
+    font-size: 20px;
+    line-height: 1.35
+}
+
+.team-card-head p {
+    margin: 3px 0 0;
+    color: var(--pri2);
+    font-weight: 700
+}
+
+.team-card-head>span {
+    flex: none;
     color: var(--mut);
-    padding: 30px 18px;
-    font-size: 13px;
-    border-top: 1px solid var(--bd)
+    font-size: 10px;
+    letter-spacing: .08em
+}
+
+.team-card ul {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none
+}
+
+.team-card li {
+    position: relative;
+    padding: 6px 0 6px 17px;
+    color: var(--mut);
+    font-size: 14px;
+    line-height: 1.65
+}
+
+.team-card li::before {
+    position: absolute;
+    top: 15px;
+    left: 2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--pri2);
+    content: ""
+}
+
+.site-footer {
+    position: relative;
+    overflow: hidden;
+    padding: 54px 0 22px;
+    border-top: 1px solid rgba(136, 177, 255, .24);
+    background:
+        radial-gradient(ellipse at 12% 100%, rgba(136, 177, 255, .12), transparent 48%),
+        radial-gradient(ellipse at 80% 0%, rgba(53, 88, 160, .2), transparent 42%),
+        var(--hd);
+    color: #fff
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.35fr) minmax(100px, .7fr) minmax(120px, .8fr) minmax(150px, 1fr);
+    gap: 28px;
+    align-items: start
+}
+
+.footer-about p {
+    max-width: 300px;
+    margin: 12px 0 0;
+    color: #bdcbe0;
+    font-size: 14px;
+    line-height: 1.75
+}
+
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: .08em
+}
+
+.footer-brand img {
+    width: 26px;
+    height: 30px;
+    object-fit: contain
+}
+
+.footer-brand span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1
+}
+
+.footer-brand small {
+    margin-top: 3px;
+    font-size: 9px;
+    letter-spacing: .18em
+}
+
+.footer-links,
+.footer-social {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px
+}
+
+.footer-links h2,
+.footer-social h2 {
+    margin: 0 0 4px;
+    color: #fff;
+    font-size: 20px
+}
+
+.footer-links a,
+.footer-social a,
+.footer-social>span {
+    color: #d6e3f8;
+    font-size: 14px
+}
+
+.footer-links a:hover,
+.footer-social a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px
+}
+
+.footer-disclaimer {
+    margin: 8px 0 0;
+    color: #9aabc2;
+    font-size: 12px;
+    line-height: 1.65
+}
+
+.footer-social {
+    justify-self: end
+}
+
+.footer-bottom {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, .16);
+    color: #9aabc2;
+    font-size: 11px
+}
+
+.back-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 17px;
+    background: #111;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+    transition: transform .2s, background .2s
+}
+
+.back-top:hover {
+    transform: translateY(-3px);
+    background: #303030
+}
+
+.back-top span {
+    font-size: 20px;
+    line-height: 1
 }
 
 /* 動畫 */
@@ -627,6 +842,44 @@ footer {
     .rules-icon {
         width: 56px;
         height: 56px
+    }
+
+    .team-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr
+    }
+
+    .team-card {
+        padding: 18px
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px 18px
+    }
+
+    .footer-about,
+    .footer-social {
+        grid-column: 1 / -1
+    }
+
+    .footer-social {
+        justify-self: start
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 4px
+    }
+
+    .back-top {
+        right: 16px;
+        bottom: 16px
     }
 }
 

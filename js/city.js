@@ -37,11 +37,22 @@ const JOINS = [
   { unit: "警局",   label: "人員招募", href: "" }
 ];
 
+const TEAM = [
+  { en: "Owner", zh: "所有者", group: "LEADERSHIP", duties: ["負責伺服器整體營運方向與發展規劃。", "制定及核准伺服器重大制度與管理規範。", "負責核心管理人員的任命、調整及撤換。", "監督各部門工作進度與執行狀況。", "處理重大管理爭議及最終決策。"] },
+  { en: "Head Administrator", zh: "首席管理員", group: "MANAGEMENT", duties: ["負責管理團隊的日常運作與人員調度。", "分配管理團隊工作及監督執行進度。", "處理玩家檢舉、違規行為及相關糾紛。", "執行警告、禁言、踢除及封禁等管理處分。", "審核重大違規案件、玩家申訴及管理爭議。", "確保所有管理人員依照伺服器規範執行職務。", "負責管理人員培訓及工作回報。"] },
+  { en: "Administrator", zh: "管理員", group: "MANAGEMENT", duties: ["負責維護遊戲內及 Discord 社群秩序。", "處理玩家檢舉、違規行為及相關糾紛。", "協助處理玩家申訴及爭議事件。", "定期巡查遊戲環境與玩家互動狀況。", "記錄管理案件及回報異常問題。"] },
+  { en: "Developer", zh: "開發者", group: "DEVELOPMENT", duties: ["負責伺服器插件、遊戲系統及相關功能開發。", "維護現有系統並處理技術問題。", "修復遊戲漏洞及系統異常。", "優化伺服器效能與玩家遊戲體驗。", "負責資料庫結構及相關技術維護。", "協助管理團隊處理技術相關問題。", "負責系統更新、測試及版本管理。"] },
+  { en: "Interviewer", zh: "面試官", group: "COMMUNITY", duties: ["負責白名單申請審核。", "執行新玩家面試。", "確認玩家對 RP 規則的理解。", "提供新玩家入門指引。", "將爭議性申請交由管理員複核。"] },
+  { en: "Citizen Advisor", zh: "市民顧問", group: "COMMUNITY", duties: ["收集市民對遊戲的意見。", "針對經濟、職業、犯罪等制度提出建議。", "協助管理團隊了解玩家需求。", "參與遊戲制度討論。", "回報影響玩家體驗的問題。"] },
+  { en: "Graphic Designer", zh: "美術設計師", group: "DESIGN", duties: ["負責伺服器品牌形象及視覺設計。", "製作官方宣傳海報、活動素材及公告圖片。", "協助各部門製作所需的視覺素材。", "管理及整理官方設計資源。"] },
+  { en: "Web Designer", zh: "網頁設計師", group: "DIGITAL", duties: ["負責官方網站的版面設計與維護。", "規劃網站介面及使用者操作體驗。", "更新官方網站公告與相關資訊。", "確保網站於不同裝置上的顯示效果。", "協助規劃及改善網站功能。", "與開發團隊協調網站技術需求。"] }
+];
+
 // ---------------- 程式 ----------------
 const FILE_HINT = '規章資料無法直接雙擊 index.html 開啟。請改用 GitHub Pages，或在專案資料夾執行「python3 -m http.server」後開啟 http://localhost:8000';
 const app = Vue.createApp({
   data() {
-    return { units: UNITS, news: NEWS, joins: JOINS, cats: CATS, links: LINKS, scrolled: false, prog: 0,
+    return { units: UNITS, news: NEWS, joins: JOINS, team: TEAM, cats: CATS, links: LINKS, scrolled: false, prog: 0,
              page: 'home', docs: [], st: 'idle', err: '', cur: '', q: '', open: false };
   },
   computed: {

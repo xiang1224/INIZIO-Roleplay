@@ -9,10 +9,11 @@
 </head>
 <body>
 <div id="app">
- <header :class="{sc:scrolled}"><div class="prog" :style="{width:prog+'%'}"></div><div class="wrap">
+ <header id="top" :class="{sc:scrolled}"><div class="prog" :style="{width:prog+'%'}"></div><div class="wrap">
   <a class="logo" href="#"><img src="img/logo-mark.png" alt="INIZIO"><span><b>INIZIO CITY</b><small>ROLEPLAY</small></span></a>
   <nav>
    <a href="#units" class="hide">單位</a><a href="#docs" :class="{cur:page==='docs'}">城市規章</a><a href="#news" class="hide">公告</a>
+   <a href="#team" class="hide">團隊介紹</a>
    <a v-if="links.discord" :href="links.discord" class="cta" target="_blank" rel="noopener">加入 Discord</a>
    <span v-else class="cta off" aria-disabled="true" title="設定 Discord 邀請網址後即可使用">加入 Discord（準備中）</span>
   </nav>
@@ -73,6 +74,22 @@
     </div>
    </div>
   </div></section>
+
+  <section id="team" class="team-section"><div class="wrap">
+   <div class="team-heading">
+    <div><span class="team-eyebrow">TEAM · RESPONSIBILITIES · COMMUNITY</span><h2 v-reveal>團隊職務與工作分配</h2></div>
+    <p class="sub" v-reveal>每個職位都有明確的責任與分工。透過專業協作、有效管理與玩家溝通，共同維護 INIZIO Roleplay 的遊戲環境與社群品質。</p>
+   </div>
+   <div class="team-grid">
+    <article class="team-card" v-for="(role,i) in team" :key="role.en" v-reveal="i">
+     <div class="team-card-head">
+      <div><h3>{{role.en}}</h3><p>{{role.zh}}</p></div>
+      <span>{{String(i + 1).padStart(2, '0')}} / {{role.group}}</span>
+     </div>
+     <ul><li v-for="duty in role.duties" :key="duty">{{duty}}</li></ul>
+    </article>
+   </div>
+  </div></section>
  </div>
 
  <main v-else key="docs" class="rulebook-page">
@@ -80,7 +97,32 @@
  </main>
  </transition>
 
- <footer>© INIZIO ROLEPLAY<br>暈船仔丨小翔丨 網頁製作宣告<br>本站為角色扮演（RP）用途，內容均為虛構</footer>
+ <footer class="site-footer">
+  <div class="wrap footer-grid">
+   <div class="footer-about">
+    <a class="footer-brand" href="#" aria-label="回到 INIZIO 首頁"><img src="img/logo-mark.png" alt=""><span>INIZIO<small>ROLEPLAY</small></span></a>
+    <p>加入一個故事鮮活呈現的世界。加入 INIZIO 社區，體驗沉浸式的角色扮演。</p>
+   </div>
+   <div class="footer-links">
+    <h2>網站地圖</h2>
+    <a href="#top">首頁</a><a href="#units">城市單位</a><a href="#news">城市公告</a><a href="#join">加入我們</a><a href="#team">團隊介紹</a>
+   </div>
+   <div class="footer-links">
+    <h2>城市資訊</h2>
+    <a href="#docs">城市規章</a><a href="#rules">世界觀</a><a href="#join">人員招募</a>
+    <p class="footer-disclaimer">本站為角色扮演（RP）用途，內容均為虛構。</p>
+   </div>
+   <div class="footer-social">
+    <h2>關注我們</h2>
+    <a v-if="links.discord" :href="links.discord" target="_blank" rel="noopener">加入 Discord <span aria-hidden="true">↗</span></a>
+    <span v-else>社群頻道即將開放</span>
+   </div>
+   <div class="footer-bottom">
+    <span>© INIZIO ROLEPLAY</span><span>暈船仔丨小翔丨 網頁製作宣告</span>
+   </div>
+  </div>
+ </footer>
+ <a class="back-top" href="#top" aria-label="回到頁面頂部"><span aria-hidden="true">↑</span> 頂部</a>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"></script>
 <script src="js/md.js"></script>
