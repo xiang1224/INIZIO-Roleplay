@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>INIZIO ROLEPLAY｜城市官方網站</title>
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="img/logo-inizio.png">
 <link rel="stylesheet" href="css/city.css">
 </head>
 <body>
 <div id="app">
  <header id="top" :class="{sc:scrolled}"><div class="prog" :style="{width:prog+'%'}"></div><div class="wrap">
-  <a class="logo" href="#"><img src="img/logo-mark.png" alt="INIZIO"><span><b>INIZIO CITY</b><small>ROLEPLAY</small></span></a>
+  <a class="logo" href="#"><img src="img/logo-inizio.png" alt="INIZIO"><span><b>INIZIO CITY</b><small>ROLEPLAY</small></span></a>
   <nav>
    <a href="#units" class="hide">單位</a><a href="#docs" :class="{cur:page==='docs'}">城市規章</a><a href="#news" class="hide">公告</a>
-   <a href="#team" class="hide">團隊介紹</a>
+   <a href="#team" class="hide" :class="{cur:page==='team'}">團隊介紹</a>
    <a v-if="links.discord" :href="links.discord" class="cta" target="_blank" rel="noopener">加入 Discord</a>
    <span v-else class="cta off" aria-disabled="true" title="設定 Discord 邀請網址後即可使用">加入 Discord（準備中）</span>
   </nav>
@@ -33,7 +33,7 @@
       <span class="btn off" v-else aria-disabled="true" title="伺服器開放後設定連結即可使用">🚀 啟動伺服器（準備中）</span>
      </span>
     </div>
-    <img class="hero-logo" src="img/logo-full.png" alt="INIZIO ROLEPLAY">
+    <img class="hero-logo" src="img/logo-inizio.png" alt="INIZIO ROLEPLAY">
    </div>
   </div>
 
@@ -49,6 +49,11 @@
    </a>
   </div></section>
 
+  <section id="news" style="padding-top:8px"><div class="wrap">
+   <h2 v-reveal>城市公告</h2><p class="sub" v-reveal>最新消息</p>
+   <ul class="news"><li v-for="(n,i) in news" :key="n.t" v-reveal="Math.min(i,5)"><time>{{n.d}}</time><span><span class="tag" v-if="n.hot">重要</span>{{n.t}}</span></li></ul>
+  </div></section>
+
   <section id="units" style="padding-top:8px"><div class="wrap">
    <h2 v-reveal>城市單位</h2><p class="sub" v-reveal>點選單位，進入該單位官網</p>
    <div class="units">
@@ -57,11 +62,6 @@
      <p>{{u.desc}}</p><span class="go" v-if="u.href">進入官網 <span>→</span></span><span class="go" v-else-if="!u.cardOnly">敬請期待</span>
     </component>
    </div>
-  </div></section>
-
-  <section id="news" style="padding-top:8px"><div class="wrap">
-   <h2 v-reveal>城市公告</h2><p class="sub" v-reveal>最新消息</p>
-   <ul class="news"><li v-for="(n,i) in news" :key="n.t" v-reveal="Math.min(i,5)"><time>{{n.d}}</time><span><span class="tag" v-if="n.hot">重要</span>{{n.t}}</span></li></ul>
   </div></section>
 
   <section id="join" style="padding-top:8px"><div class="wrap">
@@ -75,32 +75,41 @@
    </div>
   </div></section>
 
-  <section id="team" class="team-section"><div class="wrap">
-   <div class="team-heading">
-    <div><span class="team-eyebrow">TEAM · RESPONSIBILITIES · COMMUNITY</span><h2 v-reveal>團隊職務與工作分配</h2></div>
-    <p class="sub" v-reveal>每個職位都有明確的責任與分工。透過專業協作、有效管理與玩家溝通，共同維護 INIZIO Roleplay 的遊戲環境與社群品質。</p>
-   </div>
-   <div class="team-grid">
-    <article class="team-card" v-for="(role,i) in team" :key="role.en" v-reveal="i">
-     <div class="team-card-head">
-      <div><h3>{{role.en}}</h3><p>{{role.zh}}</p></div>
-      <span>{{String(i + 1).padStart(2, '0')}} / {{role.group}}</span>
-     </div>
-     <ul><li v-for="duty in role.duties" :key="duty">{{duty}}</li></ul>
-    </article>
-   </div>
-  </div></section>
  </div>
 
- <main v-else key="docs" class="rulebook-page">
-  <iframe class="rulebook-frame" src="rulebook-v3.26.html" title="INIZIO Roleplay 城市規章手冊 V3.26"></iframe>
+ <main v-else-if="page==='docs'" key="docs" class="rulebook-page">
+  <iframe ref="rulebookFrame" class="rulebook-frame" src="rulebook-v3.26.html" title="INIZIO Roleplay 城市規章手冊 V3.26"></iframe>
+ </main>
+
+ <main v-else key="team" class="team-page">
+  <div class="team-directory-wrap">
+   <nav class="team-directory-nav"><a href="#top" class="team-directory-brand"><img src="img/logo-inizio.png" alt="">INIZIO <span>ROLEPLAY</span></a><span>官方團隊職務一覽</span></nav>
+   <div class="team-hero">
+    <div class="team-eyebrow">團隊 · 職責 · 社群</div>
+    <h1>團隊職務<br><em>與工作分配</em></h1>
+    <p>每個職位都有明確的責任與分工。透過專業協作、有效管理與玩家溝通，共同維護 INIZIO Roleplay 的遊戲環境與社群品質。</p>
+    <div class="team-hero-rule"></div>
+   </div>
+   <section class="team-roles">
+    <div class="team-section-head"><h2>團隊職務分配</h2><p>團隊職務與工作職責</p></div>
+    <div class="team-grid">
+     <article class="team-card" v-for="(role,i) in team" :key="role.en" :class="{owner:i===0}">
+      <div class="team-card-head">
+       <div><h3>{{role.en}}</h3><p>{{role.zh}}</p></div>
+       <span>{{String(i + 1).padStart(2, '0')}} / {{role.group}}</span>
+      </div>
+      <ul><li v-for="duty in role.duties" :key="duty">{{duty}}</li></ul>
+     </article>
+    </div>
+   </section>
+  </div>
  </main>
  </transition>
 
  <footer class="site-footer">
   <div class="wrap footer-grid">
    <div class="footer-about">
-    <a class="footer-brand" href="#" aria-label="回到 INIZIO 首頁"><img src="img/logo-mark.png" alt=""><span>INIZIO<small>ROLEPLAY</small></span></a>
+    <a class="footer-brand" href="#" aria-label="回到 INIZIO 首頁"><img src="img/logo-inizio.png" alt=""><span>INIZIO<small>ROLEPLAY</small></span></a>
     <p>加入一個故事鮮活呈現的世界。加入 INIZIO 社區，體驗沉浸式的角色扮演。</p>
    </div>
    <div class="footer-links">
@@ -122,7 +131,7 @@
    </div>
   </div>
  </footer>
- <a class="back-top" href="#top" aria-label="回到頁面頂部"><span aria-hidden="true">↑</span> 頂部</a>
+ <a class="back-top" href="#top" @click.prevent="backToTop" aria-label="回到頁面頂部"><span aria-hidden="true">↑</span> 頂部</a>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"></script>
 <script src="js/md.js"></script>

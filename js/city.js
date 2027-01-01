@@ -1,5 +1,5 @@
 // ============================================================
-//  INIZIO 城市官網：單位、公告、招募、規章分類都在這裡改
+//  INIZIO 城市官網：單位、公告、招募、團隊與規章分類都在這裡改
 //  規章內容在 docs/ 資料夾（HTML），說明見 docs/README.md
 // ============================================================
 const UNITS = [
@@ -78,16 +78,25 @@ const app = Vue.createApp({
       const y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
       this.scrolled = y > 60; this.prog = h > 0 ? Math.min(100, y / h * 100) : 0;
     },
+    backToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const frame = this.$refs.rulebookFrame;
+      if (this.page === 'docs' && frame && frame.contentWindow) {
+        frame.contentWindow.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
     route() {
       const h = location.hash.slice(1);
       if (h === 'docs' || h.startsWith('docs-')) {
         this.page = 'docs'; this.cur = h.slice(5); this.open = false; window.scrollTo(0, 0);
+      } else if (h === 'team') {
+        this.page = 'team'; this.open = false; window.scrollTo(0, 0);
       } else {
         const was = this.page; this.page = 'home';
         setTimeout(() => {
           const el = h && document.getElementById(h);
-          el ? el.scrollIntoView({ behavior: 'smooth' }) : (was === 'docs' && window.scrollTo(0, 0));
-        }, was === 'docs' ? 380 : 0);
+          el ? el.scrollIntoView({ behavior: 'smooth' }) : (was !== 'home' && window.scrollTo(0, 0));
+        }, was !== 'home' ? 380 : 0);
       }
     },
     async loadDocs() {

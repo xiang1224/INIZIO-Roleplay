@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>INIZIO 醫護局｜官方網站</title>
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="../img/logo-inizio.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div id="app">
  <header :class="{sc:scrolled}"><div class="prog" :style="{width:prog+'%'}"></div><div class="wrap">
-  <div class="logo" @click="go('home')"><img class="logo-img" src="img/logo-mark.png" alt="INIZIO"><span class="logo-text"><b>INIZIO 醫護局</b><small>MEDICAL BUREAU</small></span></div>
+  <div class="logo" @click="go('home')"><img class="logo-img" src="../img/logo-inizio.png" alt="INIZIO"><span class="logo-text"><b>INIZIO 醫護局</b><small>MEDICAL BUREAU</small></span></div>
   <nav>
    <a href="../" class="citylink" title="返回 INIZIO 城市官網">🏙<span class="hide"> INIZIO 城市</span></a>
    <a v-if="page==='home'" href="#home" class="hide" @click.prevent="scrollTo('dept')">部門</a>
@@ -39,7 +39,7 @@
    <p class="u2">INIZIO 醫護局統籌全市急救、醫療、藥政與公共衛生。全年無休，24 小時待命。</p>
    <span class="u3"><a class="btn join" v-if="joinUrl" :href="joinUrl" target="_blank" rel="noopener">🤝 加入我們</a><a class="btn" href="#login">員工登入</a><a class="btn ghost" href="#home" @click.prevent="scrollTo('dept')">認識部門</a></span>
    </div>
-   <img class="hero-logo" src="img/logo-full.png" alt="INIZIO ROLEPLAY">
+   <img class="hero-logo" src="../img/logo-inizio.png" alt="INIZIO ROLEPLAY">
   </div></div>
   <section id="citizen"><div class="wrap"><h2 v-reveal>市民服務</h2>
    <div class="grid">
@@ -58,7 +58,7 @@
 
  <main v-else-if="page==='login'" key="login"><div class="wrap">
   <div class="card login rise" :class="{shake}">
-   <img class="login-logo" src="img/logo-full.png" alt="INIZIO ROLEPLAY">
+   <img class="login-logo" src="../img/logo-inizio.png" alt="INIZIO ROLEPLAY">
    <h2>員工登入</h2>
    <label>員工編號</label><input v-model.trim="f.id" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" placeholder="例如 001" @keyup.enter="login">
    <label>密碼</label><input v-model="f.pw" type="password" @keyup.enter="login">
@@ -131,7 +131,7 @@
   <div class="back" v-if="viewUser"><button class="btn sm" @click="go('staff')">← 返回員工總覽</button><span class="mut">高層檢視模式</span></div>
   <div class="profile-actions" v-if="canManageStaff"><button class="btn sm" @click="editStaff(pu.id)">✏️ 編輯員工資料</button></div>
   <div class="card pf-card rise">
-   <div class="pf-cover"><img src="img/logo-mark.png" alt=""></div>
+   <div class="pf-cover"><img src="../img/logo-inizio.png" alt=""></div>
    <div class="pf-head">
     <div class="avatar">
      <img v-if="pu.photo && !photoErr" :src="pu.photo" :alt="pu.name" @error="photoErr=true">
