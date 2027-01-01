@@ -12,7 +12,9 @@
  <header id="top" :class="{sc:scrolled}"><div class="prog" :style="{width:prog+'%'}"></div><div class="wrap">
   <a class="logo" href="#"><img src="img/logo-inizio.png" alt="INIZIO"><span><b>INIZIO</b></span></a>
   <nav>
+   <a href="#top" :class="{cur:page==='home'}">首頁</a>
    <a href="#units" class="hide">單位</a><a href="#docs" :class="{cur:page==='docs'}">城市規章</a><a href="#news" class="hide">公告</a>
+   <a href="#worldview" :class="{cur:page==='worldview'}">遊玩指南（世界觀）</a>
    <a href="#team" class="hide" :class="{cur:page==='team'}">團隊介紹</a>
    <a v-if="links.discord" :href="links.discord" class="cta" target="_blank" rel="noopener">加入 Discord</a>
    <span v-else class="cta off" aria-disabled="true" title="設定 Discord 邀請網址後即可使用">加入 Discord（準備中）</span>
@@ -39,6 +41,7 @@
 
   <section id="rules"><div class="wrap">
    <h2 v-reveal>城市規章與世界觀</h2><p class="sub" v-reveal>所有市民都必須遵守的扮演規章與世界觀設定</p>
+    <div class="rules-banners">
    <a class="rules-banner" href="#docs" v-reveal>
     <div class="rules-banner-head">
      <div class="rules-icon">§</div>
@@ -47,6 +50,15 @@
     <p>社群與一般規範、犯罪與搶劫、幫派與勢力、角色扮演、執法制度、醫療急救、系統安全及最終解釋權。</p>
     <span class="go">閱讀完整規章 <span>→</span></span>
    </a>
+   <a class="rules-banner" href="#worldview" v-reveal>
+    <div class="rules-banner-head">
+     <div class="rules-icon">◉</div>
+     <div><span>INIZIO ROLEPLAY · WORLDVIEW</span><h3>遊玩指南（世界觀）</h3></div>
+    </div>
+    <p>城市觀念、角色互動、地盤秩序、犯罪行動與警匪雙方的行動界線。</p>
+    <span class="go">閱讀遊玩指南 <span>→</span></span>
+   </a>
+   </div>
   </div></section>
 
   <section id="news" style="padding-top:8px"><div class="wrap">
@@ -79,6 +91,10 @@
 
  <main v-else-if="page==='docs'" key="docs" class="rulebook-page">
   <iframe ref="rulebookFrame" class="rulebook-frame" src="rulebook-v3.26.html" title="INIZIO Roleplay 城市規章手冊 V3.26"></iframe>
+ </main>
+
+ <main v-else-if="page==='worldview'" key="worldview" class="rulebook-page">
+  <iframe ref="worldviewFrame" class="rulebook-frame" src="docs/worldview.html" title="INIZIO Roleplay 遊玩指南（世界觀）"></iframe>
  </main>
 
  <main v-else key="team" class="team-page">

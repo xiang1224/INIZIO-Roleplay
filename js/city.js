@@ -84,11 +84,17 @@ const app = Vue.createApp({
       if (this.page === 'docs' && frame && frame.contentWindow) {
         frame.contentWindow.scrollTo({ top: 0, behavior: 'smooth' });
       }
+      const worldviewFrame = this.$refs.worldviewFrame;
+      if (this.page === 'worldview' && worldviewFrame && worldviewFrame.contentWindow) {
+        worldviewFrame.contentWindow.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     },
     route() {
       const h = location.hash.slice(1);
       if (h === 'docs' || h.startsWith('docs-')) {
         this.page = 'docs'; this.cur = h.slice(5); this.open = false; window.scrollTo(0, 0);
+      } else if (h === 'worldview') {
+        this.page = 'worldview'; this.open = false; window.scrollTo(0, 0);
       } else if (h === 'team') {
         this.page = 'team'; this.open = false; window.scrollTo(0, 0);
       } else {

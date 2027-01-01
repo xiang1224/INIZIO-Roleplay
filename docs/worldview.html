@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#101a2e" name="theme-color"/>
+<title>INIZIO Roleplay｜遊玩指南（世界觀）</title>
+<style>
+:root{--bg:#0b0b0b;--panel:#101010;--panel2:#151515;--line:#333;--text:#f2f2f2;--muted:#a6a6a6;--blue:#88B1FF;--blue2:#88B1FF;--red:#ed3345;--yellow:#ffc400;--green:#59c98f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.8 system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+a{color:var(--blue)}
+.shell{display:grid;grid-template-columns:285px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;background:#0b0b0b;border-right:1px solid #292929}
+.brand{padding:4px 12px 24px;border-bottom:1px solid #292929;margin-bottom:20px}
+.brand small{color:var(--blue);letter-spacing:.18em;font-size:10px;font-weight:800}
+.brand h1{font-size:22px;line-height:1.25;margin:9px 0 5px;letter-spacing:.04em}
+.brand p{font-size:12px;color:var(--muted);margin:0}
+.nav-label{display:flex;align-items:center;gap:9px;margin:0 10px 10px;color:#7185a4;font-size:9px;font-weight:800;letter-spacing:.19em}
+.nav-label:before{content:"";width:15px;height:1px;background:#527fcb;display:inline-block}
+nav{display:flex;flex-direction:column;gap:5px}
+nav a{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;gap:12px;min-height:42px;margin:0;padding:9px 12px;border:1px solid transparent;border-radius:8px;color:#c3cede;font-size:13px;line-height:1.4;text-decoration:none}
+nav a span{display:inline-flex;align-items:center;justify-content:center;color:var(--blue);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+nav a:hover,nav a.active{background:#1a1a1a;border-color:#333;color:#fff}
+main{max-width:1360px;width:100%;padding:44px clamp(22px,3vw,48px) 80px;margin:0 auto;min-width:0}
+.hero{padding:34px;border:1px solid #333;border-left:3px solid var(--blue);border-radius:0;background:linear-gradient(135deg,#151d29,#101010 65%);margin-bottom:30px}
+.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.2em}
+.hero h2{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:12px 0}
+.hero p{color:#bdcbe0;max-width:850px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.pill{border:1px solid #3a3a3a;border-radius:3px;padding:4px 11px;font-size:11px;color:#c8d8f1}
+.section{scroll-margin-top:24px;margin:42px 0}
+.section-head{border-bottom:1px solid #333;padding-bottom:15px;margin-bottom:20px}
+.section-head .num{color:var(--blue);font-size:12px;letter-spacing:.16em;font-weight:800}
+.section-head h2{font-size:25px;margin:4px 0}
+.section-head .sub{margin:0;color:var(--muted);font-size:12px;letter-spacing:.12em}
+.rule{background:#0d0d0d;border:1px solid #333;border-left:3px solid var(--blue);border-radius:0;padding:21px 24px;margin:10px 0 13px;min-width:0}
+.rule h3{margin:0 0 12px;font-size:18px;line-height:1.5;color:#f4f7ff}
+.rule p{margin:7px 0;color:#c7d3e4}
+.rule ul{margin:8px 0 0;padding-left:21px;color:#c7d3e4}
+.rule li{padding:2px 0}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;padding:5px 10px;border:1px solid #49658d;border-radius:3px;margin:0 0 11px;color:#a9c8ff;background:#111a28}
+.quick{border:1px solid #3b5279;background:#111a28;padding:13px 17px;margin:14px 0 16px}
+.quick strong{display:block;color:#88B1FF;margin-bottom:7px;font-size:13px}
+.quick ul{margin:0;padding-left:19px;font-size:14px;color:#d8e5e5}
+.quick li{padding:2px 0}
+.example{border:1px dashed #88B1FF;background:#111a28;padding:14px 17px;margin:14px 0 3px;color:#dce8e8}
+.example>strong,.example>.example-title{display:block;margin-bottom:8px;color:#fff;font-size:14px}
+.example p{margin:6px 0;font-size:14px}
+.example .bad{color:#ff7777;font-weight:700}
+.example .good{color:#68d99a;font-weight:700}
+.example-case{padding:10px 0;border-top:1px solid #263750}
+.example-case:first-of-type{border-top:0;padding-top:2px}
+.example-case h4{margin:0 0 5px;color:#a9c8ff;font-size:14px}
+.note{border-left:3px solid var(--blue2);background:#14243a;padding:12px 15px;border-radius:0 6px 6px 0;color:#cbd9ed;margin:12px 0}
+.key{color:#dce9ff;font-weight:800;border-bottom:1px solid #88B1FF}
+footer{border-top:1px solid #333;padding-top:22px;color:var(--muted);font-size:12px;margin-top:55px}
+.back-top{display:inline-block;margin-top:14px;color:var(--blue);text-decoration:none}
+@media(max-width:850px){
+ .shell{display:block}
+ aside{position:relative;height:auto;padding:17px;border-right:0;border-bottom:1px solid #292929}
+ .brand{padding-bottom:13px;margin-bottom:10px}
+ nav{display:flex;flex-direction:row;overflow-x:auto;gap:5px;padding-bottom:5px}
+ nav a{display:flex;gap:8px;white-space:nowrap;min-height:38px;padding:8px 11px}
+ nav a span{min-width:20px}
+ main{padding:24px 16px 55px}
+ .hero{padding:24px}
+}
+@media(max-width:600px){
+ .section-head h2{font-size:22px}
+ .rule{padding:17px}
+ .rule h3{font-size:16px}
+ .rule p,.rule ul{font-size:14px}
+ .quick ul,.example p{font-size:13px}
+}
+@media print{
+ body{background:white;color:#111}
+ .shell{display:block}
+ aside{display:none!important}
+ main{max-width:none;padding:0}
+ .hero,.rule,.quick,.example,.note{background:white;color:#222;border:1px solid #bbb;break-inside:avoid}
+ .hero p,.rule p,.rule ul,.quick ul,.example p{color:#222}
+ .section{break-before:auto}
+}
+
+/* Rev.22 — preserve the original two sidebar navigation groups */
+.nav-group-label{display:flex;align-items:center;min-height:32px;margin:5px 10px 7px;padding:0 2px;color:#88B1FF;font-size:11px;font-weight:800;letter-spacing:.12em;line-height:1.5}
+.nav-group-label-secondary{margin-top:20px;padding-top:15px;border-top:1px solid #303b4a}
+
+/* Match the INIZIO city website palette in both light and dark modes. */
+:root{
+ --bg:#f2f6fd;--panel:#ffffff;--panel2:#eaf0fd;--line:#d8e2f5;
+ --text:#1b2433;--muted:#5d6b82;--blue:#88B1FF;--blue2:#3a62b8;
+ --hd:#101a2e;--soft:#eaf0fd
+}
+@media(prefers-color-scheme:dark){
+:root{
+ --bg:#0d1320;--panel:#161f31;--panel2:#1b2740;--line:#26324a;
+ --text:#e8eefb;--muted:#93a2bd;--blue:#88B1FF;--blue2:#88B1FF;
+ --hd:#0a101c;--soft:#1b2740
+}
+}
+body{background:var(--bg);color:var(--text)}
+.shell{background:var(--bg)}
+aside{background:var(--hd);border-right-color:var(--line)}
+.brand{border-bottom-color:var(--line)}
+nav a{color:#c3cede;border-color:transparent}
+nav a:hover,nav a.active{background:rgba(136,177,255,.12);border-color:var(--line);color:#fff}
+.nav-label,.nav-group-label{color:var(--blue)}
+.nav-group-label-secondary{border-top-color:var(--line)}
+.hero{background:linear-gradient(135deg,#101a2e,#1f3a6e,#3558a0);border-color:var(--line);color:#fff}
+.hero p{color:#d7e3f7}
+.pill{border-color:rgba(255,255,255,.26);color:#d7e3f7}
+.section-head{border-bottom-color:var(--line)}
+.section-head .sub{color:var(--muted)}
+.rule{background:var(--panel);border-color:var(--line);border-left-color:var(--blue)}
+.rule h3,.example>strong,.example>.example-title{color:var(--text)}
+.rule p,.rule ul{color:var(--text)}
+.tag{background:var(--soft);border-color:var(--line);color:var(--blue2)}
+.quick{background:var(--soft);border-color:var(--line)}
+.quick strong,.quick li{color:var(--text)}
+.quick strong{color:var(--blue2)}
+.quick b,.quick p{color:var(--text)}
+.section-summary-title{color:var(--text)!important}
+.example{background:var(--soft);border-color:var(--blue);color:var(--text)}
+.example p{color:var(--text)}
+.example-case{border-top-color:var(--line)}
+.example-case h4{color:var(--blue2)}
+.note{background:var(--panel2);border-left-color:var(--blue);color:var(--text)}
+.key{color:var(--text);border-bottom-color:var(--blue)}
+footer{border-top-color:var(--line)}
+</style>
+</head>
+<body><div class="shell"><aside><div class="brand"><small>CITY ROLEPLAY · LOS SANTOS</small><h1>INIZIO Roleplay</h1><p>城市觀念指南 · PLAYER GUIDELINES</p></div><div class="nav-label">CITY CULTURE &amp; ROLEPLAY</div><nav id="nav"><div class="nav-group-label">城市觀念 / 章節導覽</div><a href="#identity"><span>01</span>身分辨識與角色印象</a><a href="#territory"><span>02</span>地盤秩序與警黑權責</a><a href="#crime"><span>03</span>犯罪行動與財產處理</a><a href="#law"><span>04</span>執法應對與人質談判</a><a href="#culture"><span>05</span>語言交流與社群共識</a><div class="nav-group-label nav-group-label-secondary">互動與行動原則</div><a href="#crime-outcome"><span>06</span>犯罪行動與結果承擔</a><a href="#pursuit"><span>07</span>追捕行動與武力升級</a><a href="#relations"><span>08</span>角色恩怨與勢力關係</a><a href="#investigation"><span>09</span>調查、證據與資訊來源</a></nav></aside><main><header class="hero"><div class="eyebrow">INIZIO ROLEPLAY · WORLDVIEW &amp; PLAYER GUIDELINES</div><h2>遊玩指南（世界觀）</h2><p>這份指南整理 INIZIO Roleplay 的城市觀念、角色互動與警匪雙方的行動界線。我們鼓勵自由演繹，也希望每位玩家都能尊重其他角色的選擇，讓故事自然發展。</p><div class="hero-meta"><span class="pill">RESPECT THE STORY</span><span class="pill">PLAY YOUR ROLE</span><span class="pill">KEEP IT REASONABLE</span></div></header><div id="content"><section class="section" id="identity"><div class="section-head"><div class="num">CHAPTER 01</div><div><h2>身分辨識與角色印象</h2><p class="sub">IDENTITY &amp; RECOGNITION</p></div></div>
+<div class="quick"><strong class="section-summary-label">本章重點｜先掌握這些觀念</strong><b class="section-summary-title" style="display:block;color:#dce8ff;margin-bottom:5px">身分辨識重點</b><p>沒有刻意改變聲音或外觀時，<b>聲音、穿著與日常互動特徵，都可能讓角色被認出。</b></p></div><article class="rule"><span class="tag">身分辨識</span><h3>聲音與外觀辨識</h3><p>如果角色沒有刻意改變聲音、服裝或其他明顯的外觀特徵，其他玩家在合理情況下，可能透過<span class="key">聲音、穿著與外觀</span>認出這個角色。</p><p>即使沒有明確的角色身分資訊，其他角色仍可能透過說話方式、穿著習慣與過往互動印象，辨認出你的角色身分。</p></article></section><section class="section" id="territory">
+<div class="section-head">
+<div class="num">CHAPTER 02</div>
+<div>
+<h2>地盤秩序與警黑權責</h2>
+<p class="sub">TERRITORY &amp; LOCAL AUTHORITY</p>
+</div>
+</div>
+<div class="quick">
+<strong class="section-summary-label">本章重點｜先掌握這些觀念</strong>
+<b class="section-summary-title" style="display:block;color:#dce8ff;margin-bottom:5px">尊重彼此的權力範圍</b>
+<p>警方有維護治安的責任，幫派也有自己的地方秩序。雙方都不應把公權力或地盤優勢當成無限權力。</p>
+</div>
+<article class="rule">
+<span class="tag">地區管理</span>
+<h3>尊重地方秩序</h3>
+<p>洛聖都並非每個地方都由警察說了算。不同街區與勢力據點，都有長期形成的生活方式、默契與地方秩序。在幫派實際管理的地盤內，幫派通常有較大的影響力與地方管理空間。</p>
+<p>幫派可以依照劇情發展，在自己的地盤內收取保護費，或進行合理的攔查與掠奪。這些行動應該有原因、有對象，也要有符合角色立場的互動過程；地盤帶來的是演繹空間，不是無差別掠奪或騷擾他人的藉口。</p>
+</article>
+<article class="rule">
+<span class="tag">執法界線</span>
+<h3>依照區域與案件情況行動</h3>
+<p>一般街道與公共區域，警方有較高的執法主導權；進入幫派實際管理的街區後，幫派則有較大的地方管理空間。警方不應只憑身分或公權力，強行介入幫派日常管理。</p>
+<p>若警方掌握合理案件線索，地盤本身不會讓調查或執法自動失去正當性。反過來說，警方也不能只因某人是幫派成員，就把他的日常活動一律視為犯罪。雙方都應依照區域、案件線索與現場情況，保留彼此合理的行動空間。</p>
+<div class="note"><b>核心觀念：</b>尊重地盤不代表禁止執法；允許執法也不代表可以無視地方秩序。</div>
+</article>
+<article class="rule">
+<span class="tag">案例說明</span>
+<h3>警方進入街區時，雙方如何應對</h3>
+<div class="example"><strong>案例說明</strong><div class="example-case"><h4>警方持有線索</h4><p>警方掌握與街區相關的具體案件線索，需要進入地盤調查。幫派可以要求警方說明來意、安排代表交涉，但不能只用地盤規矩要求警方立即離開，完全不讓事件發展。</p></div><div class="example-case"><h4>缺乏明確依據</h4><p>警方沒有明確案件理由，只是想進入幫派據點盤查。幫派可以透過角色互動表達拒絕與不滿；警方也應重新評估行動是否有合理依據，而不是只憑身分強行介入。</p></div></div>
+</article>
+</section><section class="section" id="crime"><div class="section-head"><div class="num">CHAPTER 03</div><div><h2>犯罪行動與財產處理</h2><p class="sub">CRIME &amp; PROPERTY</p></div></div>
+<div class="quick"><strong class="section-summary-label">本章重點｜先掌握這些觀念</strong><b class="section-summary-title" style="display:block;color:#dce8ff;margin-bottom:5px">犯罪與財產重點</b><p><b>掠奪前先看物品備註；使用名下車輛犯案，則要承擔被追查與車輛遭扣押的風險。</b></p></div><article class="rule"><span class="tag">物品與掠奪</span><h3>物品備註與掠奪</h3><p>想確認某件物品能不能被拿走，請先查看該物品本身的備註。伺服器內大多數物品都會註明相關資訊，玩家可以依照備註內容判斷。</p><p>若物品沒有註明「不可掠奪」，<span class="key">原則上即可掠奪</span>。若你對某件物品仍有疑問，而物品上也沒有清楚說明，<span class="key">請先開立工單詢問管理團隊</span>，避免玩家之間因理解不同而產生爭議。</p><div class="note">先看物品備註；有明確說明就依照說明進行；看不懂或不確定時，先開工單確認。</div></article><article class="rule"><span class="tag">私人車輛</span><h3>私人車輛與犯罪行為</h3><p><span class="key">我們不鼓勵玩家使用名下私人車輛犯罪。</span>若使用自己的車輛犯案，角色就可能因此留下明確線索。車牌變更、使用假車牌等以隱藏車輛身分為主的玩法則不在此限，但仍應依照相應的遊戲機制與劇情合理演繹。</p><p>如果你使用名下車輛犯案，警方可以透過警用系統<span class="key">查詢登記車主</span>，並依照調查結果追查或通緝相關角色。若車輛因案件遭到查扣，警方也可以依案件情節與調查需要<span class="key">延長扣押時間</span>。這些都是使用私人車輛犯罪時，需要一併承擔的後續風險。</p><div class="note"><span class="strong">角色需要承擔選擇的後果：</span>使用自己的車輛犯案，可能讓警方更容易追查到角色，也可能面臨車輛遭查扣及後續調查。</div></article></section><section class="section" id="law"><div class="section-head"><div class="num">CHAPTER 04</div><div><h2>執法應對與人質談判</h2><p class="sub">LAW ENFORCEMENT &amp; HOSTAGE SCENARIOS</p></div></div>
+<div class="quick"><strong class="section-summary-label">本章重點｜先掌握這些觀念</strong><b class="section-summary-title" style="display:block;color:#dce8ff;margin-bottom:5px">人質互動重點</b><p><b>人質不等於無限談判條件。</b>歹徒與警方都要保留對方的行動空間，警方仍可依現場風險調整執法力度。</p></div><article class="rule"><span class="tag">人質與談判</span><h3>人質並非無限談判權</h3><p><span class="key">有人質不代表可以提出無上限的要求，也不代表警方必須全盤接受。</span>人質情境是雙方共同推進的劇情，談判應保留合理的來回與變化，而不是讓任何一方失去參與空間。</p><p>歹徒應給警方適當的處理空間；警方也會依現場狀況、風險與人質安全，判斷是否提高執法力度。即使現場有人質，警方仍可依實際情勢採取相應行動。雙方都應接受劇情可能出現的變化，並尊重對方在情境中的判斷。</p><div class="note">人質是劇情中的重要角色，不是讓任何一方取得絕對優勢的籌碼。請讓談判有互動、讓情勢有變化，也讓所有參與者都有機會投入演繹。</div></article></section><section class="section" id="culture"><div class="section-head"><div class="num">CHAPTER 05</div><div><h2>語言交流與社群共識</h2><p class="sub">LANGUAGE &amp; COMMUNITY CULTURE</p></div></div>
+<div class="quick"><strong class="section-summary-label">本章重點｜先掌握這些觀念</strong><b class="section-summary-title" style="display:block;color:#dce8ff;margin-bottom:5px">語言交流重點</b><p><b>中文與英文是主要溝通語言，中文約佔八成。</b>其他語言可以使用，但請顧及現場其他玩家能否理解並參與。</p></div><article class="rule"><span class="tag">語言與交流</span><h3>讓彼此都能參與對話</h3><p>伺服器以<span class="key">中文及英文</span>作為主要溝通語言，日常交流以中文為主，預計中文使用比例約為 <span class="key">80%</span>。這樣安排是希望大多數玩家都能理解現場對話、接上劇情，並自然參與彼此的互動。</p><p>我們不禁止玩家使用其他語言，例如閩南語、客家話、粵語等。只是希望大家留意現場是否有其他玩家需要理解對話，避免長時間或過度頻繁地使用少數人聽不懂的語言，<span class="key">讓其他人難以跟上劇情或加入互動</span>。</p><p>我們希望玩家能互相體諒、自主拿捏使用情境。若某種語言的使用方式長期影響共同交流，管理團隊可能會依實際情況調整相關安排。</p></article></section><section class="section" id="crime-outcome"><div class="section-head"><div class="num">CHAPTER 06</div><div><h2>犯罪行動與結果承擔</h2><p class="sub">CRIME &amp; CONSEQUENCES</p></div></div>
+<div class="quick"><strong class="section-summary-label">本章重點｜先掌握這些觀念</strong><b class="section-summary-title" style="display:block;color:#dce8ff;margin-bottom:5px">行動有機會，也有代價</b><p><b>犯罪可以成功，也可能失敗；任何一方都不應要求對方配合自己預設的結局。</b></p></div>
+<article class="rule"><span class="tag">犯罪演繹</span><h3>不要把劇情寫成單方面安排</h3><p>犯罪行動本來就伴隨風險。計畫周全可能提高成功機會，但不代表警方必須配合犯罪者離開，也不代表犯罪者必須為了讓警方獲勝而放棄合理的逃脫或應對。</p><p>雙方應根據現場資訊、角色能力與實際情況作出選擇，並接受行動帶來的結果。不要用 OOC 爭論要求對方照著某個結局走，也不要因為結果不如預期，就否定整段互動。</p><div class="note"><b>本段重點：</b>警察不需要讓犯罪者贏，犯罪者也不需要讓警察贏；雙方都要讓對方有機會參與故事。</div></article>
+<article class="rule"><span class="tag">案例說明</span><h3>犯罪計畫遭到警方介入</h3><div class="example"><strong>案例說明</strong><div class="example-case"><h4>犯罪計畫遭攔截</h4><p>犯罪者原本安排好撤離路線，但警方透過合理線索提前到場。犯罪者可以臨場改變計畫、談判或嘗試逃離；不能要求警方因為自己已經安排好劇情，就必須放行。</p></div><div class="example-case"><h4>警方控制現場</h4><p>警方成功控制現場。警方可以依現場情況完成逮捕與後續處置，但也不應刻意忽略對方合理的反應或把結果當成羞辱其他玩家的理由。</p></div></div></article></section><section class="section" id="pursuit"><div class="section-head"><div class="num">CHAPTER 07</div><div><h2>追捕行動與武力升級</h2><p class="sub">PURSUIT &amp; USE OF FORCE</p></div></div>
+<div class="quick"><strong class="section-summary-label">本章重點｜先掌握這些觀念</strong><b class="section-summary-title" style="display:block;color:#dce8ff;margin-bottom:5px">不要讓衝突只剩下輸贏</b><p><b>武力不是每次衝突的第一選擇；追捕與升級行動應考慮現場風險、公共安全與情境合理性。</b></p></div>
+<article class="rule"><span class="tag">衝突升級</span><h3>讓每一次升級都有理由</h3><p>追捕與武力衝突是 RP 的一部分，但不應只是為了分出輸贏而不斷升級。警方需要考慮周遭市民、交通與現場風險；犯罪者也應理解自己的行動可能讓情勢升高，並為選擇承擔後果。</p><p>如果現場仍有交涉、撤離或其他合理處理方式，不必每次都立刻走向武力。當情勢確實升高時，雙方也應依角色當下能掌握的資訊作出反應，而不是利用 OOC 資訊預判對方下一步。</p><div class="note"><b>本段重點：</b>可以追捕、可以對抗，但不要為了勝負而忽略情境與其他玩家的遊玩體驗。</div></article>
+<article class="rule"><span class="tag">案例說明</span><h3>追捕與衝突如何升級</h3><div class="example"><strong>案例說明</strong><div class="example-case"><h4>公共區域追捕</h4><p>警方追捕嫌犯時，路上仍有其他市民。警方應把公共安全納入判斷，不應只為了抓到目標而忽略周遭角色。</p></div><div class="example-case"><h4>言語衝突</h4><p>雙方發生口角。角色可以強硬回應，也可以選擇談判、離開或尋求支援；不需要把每次言語衝突都直接推向武力對抗。</p></div></div></article></section><section class="section" id="relations"><div class="section-head"><div class="num">CHAPTER 08</div><div><h2>角色恩怨與勢力關係</h2><p class="sub">PERSONAL CONFLICT &amp; FACTION RELATIONS</p></div></div>
+<div class="quick"><strong class="section-summary-label">本章重點｜先掌握這些觀念</strong><b class="section-summary-title" style="display:block;color:#dce8ff;margin-bottom:5px">角色立場不同，仍要保留互動空間</b><p><b>私人恩怨與幫派合作都應有合理的角色脈絡；不能把 OOC 交情或職權變成無限制報復、集結與互保的理由。</b></p></div>
+<article class="rule"><span class="tag">IC / OOC 界線</span><h3>分清角色立場與玩家關係</h3><p>警察與幫派角色之間可能有長期衝突、仇恨或私人恩怨，這些都可以成為劇情的一部分。但角色之間的敵意，不應延伸成玩家之間的針對、騷擾或報復。</p><p>警員不能利用職務權限，單純為了私人恩怨而追查、刁難或針對特定角色；幫派也不應因為某名警員曾經執法，就把所有警察或其玩家都視為可以無限制報復的對象。讓衝突有角色理由，也讓處理方式符合角色身分。</p><div class="note"><b>本段重點：</b>角色可以互相討厭，但玩家仍然要互相尊重。</div></article>
+<article class="rule"><span class="tag">案例說明</span><h3>警員與幫派成員發生私人恩怨</h3><div class="example"><strong>案例說明</strong><div class="example-case"><h4>職務與私人恩怨</h4><p>警員曾在案件中逮捕某名幫派成員。日後再次遇見時，可以有戒心或角色上的不愉快，但不能把私人情緒當成違反程序、刻意刁難的理由。</p></div><div class="example-case"><h4>角色報復</h4><p>幫派想向警員報復。可以透過合理的 IC 劇情發展衝突，但不能使用 OOC 對話、直播資訊或其他角色不可能知道的內容安排報復。</p></div></div></article><article class="rule"><span class="tag">幫派合作與競爭</span><h3>合作與衝突都需要角色理由</h3><p>每個幫派都有自己的利益、立場、資源與人際關係。不同勢力可以合作、交易、結盟，也可能因利益衝突而競爭或交惡；這些關係應透過角色互動逐步建立，而不是只因玩家彼此熟識，就隨時形成沒有劇情基礎的大規模聯合。</p><p>短期合作可以有合理原因，例如共同利益、交易安排或面對特定威脅；但合作範圍、參與人數與持續時間，都應符合當下故事脈絡。不要讓私人關係變成任何衝突都能無條件叫人支援的理由。</p><div class="note"><b>本段重點：</b>勢力合作要有角色理由，勢力衝突也要留給各方發展自己的故事。</div></article><article class="rule"><span class="tag">情境案例</span><h3>私人恩怨與幫派合作</h3><div class="example"><strong>案例說明</strong><div class="example-case"><h4>職務與私怨</h4><p>警員曾在案件中逮捕某名幫派成員。日後再次遇見時，可以有戒心或角色上的不愉快，但不能把私人情緒當成違反程序、刻意刁難的理由。</p></div><div class="example-case"><h4>合理報復</h4><p>幫派想向警員報復，可以透過合理的 IC 劇情發展衝突，但不能使用 OOC 對話、直播資訊或其他角色不可能知道的內容安排報復。</p></div><div class="example-case"><h4>共同利益</h4><p>兩個幫派因為共同利益而暫時合作，這可以成為合理劇情；但雙方仍應清楚合作目的與界線，避免合作變成永久性的無條件互保。</p></div><div class="example-case"><h4>玩家交情</h4><p>朋友所屬幫派與自己發生衝突。角色可以因交情而協助，但仍應有合理的 IC 理由與互動過程，不應只因 OOC 朋友關係就直接集結大量人員介入。</p></div></div></article></section><section class="section" id="investigation"><div class="section-head"><div class="num">CHAPTER 09</div><div><h2>調查、證據與資訊來源</h2><p class="sub">INVESTIGATION, EVIDENCE &amp; CHARACTER KNOWLEDGE</p></div></div>
+<div class="quick"><strong class="section-summary-label">本章重點｜先掌握這些觀念</strong><b class="section-summary-title" style="display:block;color:#dce8ff;margin-bottom:5px">不要讓衝突只剩下輸贏</b><p><b>武力不是每次衝突的第一選擇；追捕與升級行動應考慮現場風險、公共安全與情境合理性。</b></p></div>
+<article class="rule"><span class="tag">衝突升級</span><h3>讓每一次升級都有理由</h3><p>追捕與武力衝突是 RP 的一部分，但不應只是為了分出輸贏而不斷升級。警方需要考慮周遭市民、交通與現場風險；犯罪者也應理解自己的行動可能讓情勢升高，並為選擇承擔後果。</p><p>如果現場仍有交涉、撤離或其他合理處理方式，不必每次都立刻走向武力。當情勢確實升高時，雙方也應依角色當下能掌握的資訊作出反應，而不是利用 OOC 資訊預判對方下一步。</p><div class="note"><b>本段重點：</b>可以追捕、可以對抗，但不要為了勝負而忽略情境與其他玩家的遊玩體驗。</div></article>
+<article class="rule"><span class="tag">案例說明</span><h3>追捕與衝突如何升級</h3><div class="example"><strong>案例說明</strong><div class="example-case"><h4>公共區域追捕</h4><p>警方追捕嫌犯時，路上仍有其他市民。警方應把公共安全納入判斷，不應只為了抓到目標而忽略周遭角色。</p></div><div class="example-case"><h4>言語衝突</h4><p>雙方發生口角。角色可以強硬回應，也可以選擇談判、離開或尋求支援；不需要把每次言語衝突都直接推向武力對抗。</p></div></div></article></section></div><footer>© INIZIO ROLEPLAY · CITY WORLDVIEW &amp; PLAYER GUIDELINES<br/><a class="back-top" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">↑ 回到頂部</a></footer></main></div></body></html>

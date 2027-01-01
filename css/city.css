@@ -154,15 +154,45 @@ nav {
 }
 
 nav a {
+    position: relative;
     color: #fff;
     padding: 8px 12px;
     border-radius: 8px;
     font-size: 15px;
-    transition: background .2s, transform .15s
+    transition: background .2s, color .2s, transform .15s
 }
 
-nav a:hover {
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--pri);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform .22s ease
+}
+
+nav a:not(.cta):not(.off):hover {
     background: rgba(255, 255, 255, .14)
+}
+
+nav a:not(.cta):not(.off):hover::after,
+nav a.cur:not(.cta):not(.off)::after {
+    transform: scaleX(1)
+}
+
+nav a.cur:not(.cta):not(.off) {
+    color: #b9d1ff;
+    background: rgba(136, 177, 255, .12)
+}
+
+nav a.cta::after,
+nav a.off::after {
+    display: none
 }
 
 nav a:active {
@@ -416,6 +446,11 @@ h2 {
     pointer-events: none;
     opacity: .6;
     border-style: dashed
+}
+
+.rules-banners {
+    display: grid;
+    gap: 16px
 }
 
 .rules-banner {
