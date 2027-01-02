@@ -53,7 +53,7 @@ const FILE_HINT = '規章資料無法直接雙擊 index.html 開啟。請改用 
 const app = Vue.createApp({
   data() {
     return { units: UNITS, news: NEWS, joins: JOINS, team: TEAM, cats: CATS, links: LINKS, scrolled: false, prog: 0,
-             page: 'home', docs: [], st: 'idle', err: '', cur: '', q: '', open: false };
+             page: 'home', docs: [], st: 'idle', err: '', cur: '', q: '', open: false, menuOpen: false };
   },
   computed: {
     catCards() {
@@ -88,13 +88,20 @@ const app = Vue.createApp({
       if (this.page === 'worldview' && worldviewFrame && worldviewFrame.contentWindow) {
         worldviewFrame.contentWindow.scrollTo({ top: 0, behavior: 'smooth' });
       }
+      const faqFrame = this.$refs.faqFrame;
+      if (this.page === 'faq' && faqFrame && faqFrame.contentWindow) {
+        faqFrame.contentWindow.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     },
     route() {
       const h = location.hash.slice(1);
+      this.menuOpen = false;
       if (h === 'docs' || h.startsWith('docs-')) {
         this.page = 'docs'; this.cur = h.slice(5); this.open = false; window.scrollTo(0, 0);
       } else if (h === 'worldview') {
         this.page = 'worldview'; this.open = false; window.scrollTo(0, 0);
+      } else if (h === 'faq') {
+        this.page = 'faq'; this.open = false; window.scrollTo(0, 0);
       } else if (h === 'team') {
         this.page = 'team'; this.open = false; window.scrollTo(0, 0);
       } else {

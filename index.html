@@ -11,12 +11,16 @@
 <div id="app">
  <header id="top" :class="{sc:scrolled}"><div class="prog" :style="{width:prog+'%'}"></div><div class="wrap">
   <a class="logo" href="#"><img src="img/logo-inizio.png" alt="INIZIO"><span><b>INIZIO</b></span></a>
-  <nav>
-   <a href="#top" :class="{cur:page==='home'}">首頁</a>
-   <a href="#docs" :class="{cur:page==='docs'}">城市規章</a>
-   <a href="#worldview" :class="{cur:page==='worldview'}">遊玩指南（世界觀）</a>
-   <a href="#team" class="hide" :class="{cur:page==='team'}">團隊介紹</a>
-   <a v-if="links.discord" :href="links.discord" class="cta" target="_blank" rel="noopener">加入 Discord</a>
+  <button class="menu-toggle" type="button" aria-controls="primary-nav" :aria-expanded="menuOpen" :aria-label="menuOpen ? '關閉導覽選單' : '開啟導覽選單'" @click="menuOpen = !menuOpen" @keydown.esc="menuOpen = false">
+   <span></span><span></span><span></span>
+  </button>
+  <nav id="primary-nav" :class="{'is-open':menuOpen}" @keydown.esc="menuOpen = false">
+   <a href="#top" :class="{cur:page==='home'}" @click="menuOpen = false">首頁</a>
+   <a href="#docs" :class="{cur:page==='docs'}" @click="menuOpen = false">城市規章</a>
+   <a href="#worldview" :class="{cur:page==='worldview'}" @click="menuOpen = false">遊玩指南（世界觀）</a>
+   <a href="#faq" :class="{cur:page==='faq'}" @click="menuOpen = false">玩家 FAQ</a>
+   <a href="#team" :class="{cur:page==='team'}" @click="menuOpen = false">團隊介紹</a>
+   <a v-if="links.discord" :href="links.discord" class="cta" target="_blank" rel="noopener" @click="menuOpen = false">加入 Discord</a>
    <span v-else class="cta off" aria-disabled="true" title="設定 Discord 邀請網址後即可使用">加入 Discord（準備中）</span>
   </nav>
  </div></header>
@@ -57,6 +61,14 @@
     <p>城市觀念、角色互動、地盤秩序、犯罪行動與警匪雙方的行動界線。</p>
     <span class="go">閱讀遊玩指南 <span>→</span></span>
    </a>
+   <a class="rules-banner" href="#faq" v-reveal>
+    <div class="rules-banner-head">
+     <div class="rules-icon">?</div>
+     <div><span>INIZIO ROLEPLAY · PLAYER FAQ</span><h3>玩家常見問題</h3></div>
+    </div>
+    <p>城市經營、交易經濟、犯罪幫派、警察執法與玩家關係的常見疑問。</p>
+    <span class="go">查看常見問題 <span>→</span></span>
+   </a>
    </div>
   </div></section>
 
@@ -94,6 +106,10 @@
 
  <main v-else-if="page==='worldview'" key="worldview" class="rulebook-page">
   <iframe ref="worldviewFrame" class="rulebook-frame" src="docs/worldview.html" title="INIZIO Roleplay 遊玩指南（世界觀）"></iframe>
+ </main>
+
+ <main v-else-if="page==='faq'" key="faq" class="rulebook-page">
+  <iframe ref="faqFrame" class="rulebook-frame" src="docs/faq.html" title="INIZIO Roleplay 玩家常見問題"></iframe>
  </main>
 
  <main v-else key="team" class="team-page">
